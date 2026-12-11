@@ -8,7 +8,7 @@
     "file_changed": "checkout/config/db.yaml",
     "config_diff": "db_pool_max: 25",
     "commit_msg": "fix: tax rounding on multi-currency carts",
-    "status": "STABLE_PREVIOUS",
+    "status": "ACTIVE_RESTORED",
     "rollback_target": "dep-2026-1210-v40"
   },
   {
@@ -20,8 +20,11 @@
     "file_changed": "checkout/config/db.yaml",
     "config_diff": "db_pool_max: 5  # lowered during async webhook fanout test",
     "commit_msg": "feat: async payment webhook fanout",
-    "status": "ACTIVE",
-    "rollback_target": "dep-2026-1211-v41"
+    "status": "ROLLED_BACK",
+    "rollback_target": "dep-2026-1211-v41",
+    "remediation_mode": "FULL_ROLLBACK",
+    "resolved_at": "2026-12-11T12:05:06.461445+00:00",
+    "reason": "High error rates and latency caused by accidental db_pool_max: 5 reduction in async payment webhook fanout release."
   },
   {
     "deploy_id": "dep-2026-1211-v19",

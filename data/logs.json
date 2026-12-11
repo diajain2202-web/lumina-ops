@@ -11,28 +11,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:50:03.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_36044",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 121,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:06.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_95904",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 57,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:50:09.900000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -44,28 +22,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:50:13.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_78929",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 65,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:16.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_96287",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 56,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
     "timestamp": "2026-12-11T13:50:19.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -74,28 +30,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 127,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:23.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_25765",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 58,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:26.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_35169",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 52,
     "error_trace": null
   },
   {
@@ -110,28 +44,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:50:33Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_29726",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 98,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:36.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_15322",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 59,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:50:39.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -140,28 +52,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 134,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:42.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_66508",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 104,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:46.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_57054",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 81,
     "error_trace": null
   },
   {
@@ -176,28 +66,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:50:52.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_64968",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 78,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:50:56.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_17939",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 98,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:50:59.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -206,28 +74,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 87,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:02.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_77974",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 95,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:06Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_92085",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 64,
     "error_trace": null
   },
   {
@@ -242,28 +88,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:51:12.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_96905",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 71,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:15.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_52550",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 82,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:51:19.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -272,28 +96,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 101,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:22.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_53016",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 119,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:25.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_43093",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 78,
     "error_trace": null
   },
   {
@@ -308,28 +110,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:51:32.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_20846",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 81,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:35.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_73177",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 117,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:51:39Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -338,28 +118,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 92,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:42.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_38210",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 58,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:45.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_30770",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 79,
     "error_trace": null
   },
   {
@@ -374,28 +132,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:51:52.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_14806",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 83,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:51:55.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_69767",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 82,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:51:58.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -404,28 +140,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 122,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:02.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_68176",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 107,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:05.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_30832",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 96,
     "error_trace": null
   },
   {
@@ -440,28 +154,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:52:12Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_16608",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 117,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:15.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_88781",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 98,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:52:18.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -470,28 +162,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 109,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:21.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_81196",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 52,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:25.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_49643",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 67,
     "error_trace": null
   },
   {
@@ -506,28 +176,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:52:31.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_80235",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 51,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:35.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_50638",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 112,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:52:38.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -536,28 +184,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 99,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:41.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_43244",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 123,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:45Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_28248",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 115,
     "error_trace": null
   },
   {
@@ -572,28 +198,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:52:51.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_60292",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 94,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:52:54.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_51835",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 122,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:52:58.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -602,28 +206,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 95,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:01.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_53761",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 85,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:04.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_47921",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 67,
     "error_trace": null
   },
   {
@@ -638,28 +220,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:53:11.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_69704",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 121,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:14.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_90895",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 61,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:53:18Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -668,28 +228,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 113,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:21.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_26543",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 128,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:24.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_32768",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 121,
     "error_trace": null
   },
   {
@@ -704,28 +242,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:53:31.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_17681",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 61,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:34.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_43862",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 59,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:53:37.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -734,28 +250,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 78,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:41.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_34429",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 72,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:44.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_26674",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 98,
     "error_trace": null
   },
   {
@@ -770,28 +264,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:53:51Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_45278",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 107,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:53:54.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_71999",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 131,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:53:57.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -800,28 +272,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 54,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:00.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_24034",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 129,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:04.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_61442",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 55,
     "error_trace": null
   },
   {
@@ -836,28 +286,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:54:10.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_20902",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 74,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:14.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_33040",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 92,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:54:17.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -866,28 +294,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 139,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:20.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_73727",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 63,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:24Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_13813",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 97,
     "error_trace": null
   },
   {
@@ -902,28 +308,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:54:30.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_51675",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 80,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:33.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_16381",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 72,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:54:37.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -932,28 +316,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 138,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:40.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_10847",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 80,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:43.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_38760",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 85,
     "error_trace": null
   },
   {
@@ -968,28 +330,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:54:50.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_60129",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 126,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:54:53.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_76583",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 64,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:54:57Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -998,28 +338,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 97,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:00.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_29170",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 136,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:03.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_75922",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 103,
     "error_trace": null
   },
   {
@@ -1034,28 +352,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:55:10.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_18806",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 110,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:13.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_15892",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 96,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:55:16.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1064,28 +360,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 128,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:20.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_10339",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 131,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:23.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_94741",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 58,
     "error_trace": null
   },
   {
@@ -1100,28 +374,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:55:30Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_99021",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 65,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:33.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_13158",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 123,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:55:36.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1130,28 +382,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 95,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:39.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_96416",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 71,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:43.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_32209",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 125,
     "error_trace": null
   },
   {
@@ -1166,28 +396,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:55:49.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_90665",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 98,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:53.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_27981",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 126,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:55:56.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1196,28 +404,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 108,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:55:59.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_43581",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 50,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:03Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_62777",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 90,
     "error_trace": null
   },
   {
@@ -1232,28 +418,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:56:09.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_65505",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 140,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:12.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_35929",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 136,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:56:16.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1262,28 +426,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 123,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:19.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_84309",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 54,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:22.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_60944",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 139,
     "error_trace": null
   },
   {
@@ -1298,28 +440,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:56:29.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_75466",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 137,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:32.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_83188",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 81,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:56:36Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1328,28 +448,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 130,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:39.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_49275",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 139,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:42.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_50755",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 53,
     "error_trace": null
   },
   {
@@ -1364,28 +462,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:56:49.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_95512",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 90,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:52.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_24690",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 130,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:56:55.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1394,28 +470,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 93,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:56:59.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_60453",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 82,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:02.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_11190",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 107,
     "error_trace": null
   },
   {
@@ -1430,28 +484,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:57:09Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_65413",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 123,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:12.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_82905",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 56,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:57:15.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1460,28 +492,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 109,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:18.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_96083",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 64,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:22.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_69178",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 127,
     "error_trace": null
   },
   {
@@ -1496,28 +506,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:57:28.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_69582",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 127,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:32.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_49867",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 58,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:57:35.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1526,28 +514,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 53,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:38.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_37879",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 113,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:42Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_72209",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 101,
     "error_trace": null
   },
   {
@@ -1562,28 +528,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:57:48.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_93576",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 126,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:51.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_40769",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 64,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:57:55.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1592,28 +536,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 79,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:57:58.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_70266",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 78,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:01.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_10319",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 88,
     "error_trace": null
   },
   {
@@ -1628,28 +550,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:58:08.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_79433",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 93,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:11.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_77420",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 113,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:58:15Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1658,28 +558,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 99,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:18.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_26658",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 91,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:21.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_91447",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 57,
     "error_trace": null
   },
   {
@@ -1694,28 +572,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:58:28.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_10782",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 123,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:31.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_26184",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 92,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:58:34.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1724,28 +580,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 76,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:38.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_72483",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 97,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:41.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_37684",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 75,
     "error_trace": null
   },
   {
@@ -1760,28 +594,6 @@
     "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
   },
   {
-    "timestamp": "2026-12-11T13:58:48Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_43624",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 83,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:51.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_58642",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 99,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:58:54.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1790,28 +602,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 114,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:58:57.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_72427",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 86,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:01.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_20247",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 103,
     "error_trace": null
   },
   {
@@ -1826,28 +616,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:59:07.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_56008",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 125,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:11.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_50252",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 133,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:59:14.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1856,28 +624,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 105,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:17.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_58039",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 90,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:21Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_78046",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 124,
     "error_trace": null
   },
   {
@@ -1892,28 +638,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:59:27.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_68121",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 89,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:30.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_46206",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 65,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:59:34.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v41",
@@ -1922,28 +646,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 117,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:37.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_30827",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 84,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:40.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_10735",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 124,
     "error_trace": null
   },
   {
@@ -1958,28 +660,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T13:59:47.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_21690",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 51,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:50.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v41",
-    "user_id": "usr_60602",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 105,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T13:59:54Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -1989,28 +669,6 @@
     "status_code": 200,
     "latency_ms": 501,
     "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T13:59:57.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_71405",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 259,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:00:00.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_48725",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2439,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
   },
   {
     "timestamp": "2026-12-11T14:00:03.900000Z",
@@ -2024,28 +682,6 @@
     "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
   },
   {
-    "timestamp": "2026-12-11T14:00:07.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_77708",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 264,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:00:10.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_29673",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 648,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:00:13.800000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2054,28 +690,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 300,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:00:17.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_41652",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2605,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:00:20.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_56812",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 312,
     "error_trace": null
   },
   {
@@ -2090,28 +704,6 @@
     "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
   },
   {
-    "timestamp": "2026-12-11T14:00:27Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_52856",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3163,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:00:30.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_14451",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2750,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
     "timestamp": "2026-12-11T14:00:33.600000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2121,28 +713,6 @@
     "status_code": 500,
     "latency_ms": 4066,
     "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:00:36.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_85435",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 588,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:00:40.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_77723",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 247,
-    "error_trace": null
   },
   {
     "timestamp": "2026-12-11T14:00:43.500000Z",
@@ -2156,28 +726,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:00:46.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_98459",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 474,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:00:50.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_88072",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4760,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
     "timestamp": "2026-12-11T14:00:53.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2186,28 +734,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 403,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:00:56.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_97754",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3279,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:01:00Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_67013",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 329,
     "error_trace": null
   },
   {
@@ -2222,28 +748,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:01:06.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_20884",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 526,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:09.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_67927",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 575,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:01:13.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2252,28 +756,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 232,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:16.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_83854",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 231,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:19.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_42514",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 229,
     "error_trace": null
   },
   {
@@ -2288,28 +770,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:01:26.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_89214",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 238,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:29.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_19491",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 520,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:01:33Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2321,28 +781,6 @@
     "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
   },
   {
-    "timestamp": "2026-12-11T14:01:36.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_12272",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 621,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:39.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_18587",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 366,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:01:42.900000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2351,28 +789,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 275,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:46.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_45550",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 446,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:01:49.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_12561",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 540,
     "error_trace": null
   },
   {
@@ -2387,28 +803,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:01:56.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_83700",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4198,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:01:59.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_52368",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 483,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:02:02.700000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2417,28 +811,6 @@
     "endpoint": "/api/v1/checkout/confirm",
     "status_code": 500,
     "latency_ms": 2171,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:02:06Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_44655",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 256,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:09.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_43924",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4563,
     "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
   },
   {
@@ -2453,28 +825,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:02:15.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_19881",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 259,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:19.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_67850",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 472,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:02:22.500000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2486,28 +836,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:02:25.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_91969",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 505,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:29.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_78706",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2248,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
     "timestamp": "2026-12-11T14:02:32.400000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2516,28 +844,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 524,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:35.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_99771",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 363,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:39Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_63932",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 613,
     "error_trace": null
   },
   {
@@ -2552,28 +858,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:02:45.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_57904",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 590,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:48.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_69710",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 333,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:02:52.200000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2585,28 +869,6 @@
     "error_trace": null
   },
   {
-    "timestamp": "2026-12-11T14:02:55.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_95668",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 319,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:02:58.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_86966",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 338,
-    "error_trace": null
-  },
-  {
     "timestamp": "2026-12-11T14:03:02.100000Z",
     "service": "checkout-service",
     "deploy_id": "dep-2026-1211-v42",
@@ -2615,1348 +877,6 @@
     "endpoint": "/api/v1/cart/summary",
     "status_code": 200,
     "latency_ms": 464,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:05.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_77502",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 414,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:08.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_34254",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 410,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:12Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_18041",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 570,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:15.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_47729",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 597,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:18.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_60216",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3178,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:03:21.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_22134",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4035,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:03:25.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_51304",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 327,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:28.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_68746",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 348,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:31.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_45643",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 290,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:35.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_70508",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 263,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:38.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_49804",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 530,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:41.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_30165",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 470,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:45Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_82345",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 499,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:48.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_37724",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 355,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:51.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_73338",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 308,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:54.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_33324",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 289,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:03:58.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_82050",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 447,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:01.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_32348",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 464,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:04.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_58138",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4494,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:04:08.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_23490",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 252,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:11.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_96328",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 420,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:14.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_89301",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 550,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:18Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_44080",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3295,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:04:21.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_51674",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 445,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:24.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_78870",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 267,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:27.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_74138",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 220,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:31.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_37094",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 443,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:34.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_67429",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 599,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:37.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_63983",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 270,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:41.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_62125",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 539,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:44.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_12912",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 422,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:47.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_23381",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3030,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:04:51Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_69566",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 457,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:54.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_98280",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 435,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:04:57.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_64780",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 546,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:00.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_87907",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 275,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:04.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_97391",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 542,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:07.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_42700",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3782,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:05:10.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_14931",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 475,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:14.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_22281",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 598,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:17.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_61409",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 551,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:20.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_98425",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 287,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:24Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_13982",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 487,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:27.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_96374",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 377,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:30.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_68360",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 599,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:33.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_78355",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 295,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:37.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_80034",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 538,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:40.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_39524",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 292,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:43.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_70146",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 408,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:47.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_90921",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 612,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:50.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_83857",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 349,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:53.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_38537",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 358,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:05:57Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_79874",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 628,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:00.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_54319",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 313,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:03.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_81590",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 376,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:06.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_27235",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 619,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:10.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_89783",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 596,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:13.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_78536",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 584,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:16.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_12348",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 604,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:20.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_21764",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 466,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:23.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_66239",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 613,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:26.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_59605",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 499,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:30Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_59904",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3298,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:06:33.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_67085",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2296,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:06:36.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_92507",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 609,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:39.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_92820",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 588,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:43.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_93049",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 355,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:46.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_48945",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3823,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:06:49.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_92660",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4044,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:06:53.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_24967",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 636,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:56.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_75159",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 334,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:06:59.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_20044",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 628,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:03Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_85604",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 456,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:06.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_33442",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 553,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:09.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_46200",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 577,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:12.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_16992",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 353,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:16.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_59376",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 4652,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:07:19.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_42401",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 530,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:22.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_54455",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 338,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:26.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_40360",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 426,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:29.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_38368",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 315,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:32.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_17353",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 434,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:36Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_52324",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 420,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:39.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_53354",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 380,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:42.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_60383",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3141,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:07:45.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_30214",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2224,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:07:49.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_77974",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3334,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:07:52.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_92036",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 496,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:55.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_24620",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 609,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:07:59.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_87615",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 327,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:02.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_35762",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 472,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:05.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_43204",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 550,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:09Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_31336",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 626,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:12.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_60077",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 538,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:15.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_31818",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 310,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:18.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_24882",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3005,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:08:22.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_45355",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 412,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:25.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_86483",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 231,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:28.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_75593",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 493,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:32.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_63413",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 627,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:35.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_64265",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2688,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:08:38.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_62065",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 261,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:42Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_56560",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 249,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:45.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_84400",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 463,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:48.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_79833",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 481,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:51.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_75437",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 428,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:08:55.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_23518",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3031,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:08:58.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_59642",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 316,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:01.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_39998",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 404,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:05.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_36241",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 464,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:08.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_47780",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 376,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:11.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_41423",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 502,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:15Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_19594",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 3579,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:09:18.300000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_49469",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 238,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:21.600000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_17627",
-    "user_cohort": "Mobile_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 453,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:24.900000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_48391",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 422,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:28.200000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_87159",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2170,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:09:31.500000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_60122",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 530,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:34.800000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_87862",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 292,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:38.100000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_10191",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 455,
-    "error_trace": null
-  },
-  {
-    "timestamp": "2026-12-11T14:09:41.400000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_24061",
-    "user_cohort": "Mobile_App_v4.2",
-    "endpoint": "/api/v1/checkout/confirm",
-    "status_code": 500,
-    "latency_ms": 2682,
-    "error_trace": "PGPoolTimeoutError: connection pool exhausted (max=5) at checkout/config/db.yaml"
-  },
-  {
-    "timestamp": "2026-12-11T14:09:44.700000Z",
-    "service": "checkout-service",
-    "deploy_id": "dep-2026-1211-v42",
-    "user_id": "usr_74743",
-    "user_cohort": "Desktop_Web",
-    "endpoint": "/api/v1/cart/summary",
-    "status_code": 200,
-    "latency_ms": 232,
     "error_trace": null
   }
 ]
