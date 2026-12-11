@@ -9,10 +9,10 @@ Execute these stages strictly in order whenever an outage or degradation alert a
 
 ## Stage 1: Health Pre-Check & Parallel Evidence Gathering (Sub-Agents)
 1. Call `check_log_source_health` first.
-   - **Edge-Case Guard (Log Server Failure):** If `primary_log_server` is offline and `fallback_estimated_seconds > 15`, immediately stop, report the delay risk to the human, and ask how to proceed.
+  - **Edge-Case Guard (Log Server Failure):** If `primary_log_server` is offline and `fallback_estimated_seconds > 15`, immediately stop, report the delay risk to the human, and ask how to proceed.
 2. Spawn two parallel sub-agents:
-   - **Telemetry & Impact Sub-Agent:** Calls `get_service_logs` to pull raw logs and user cohort metadata.
-   - **Deployment Correlation Sub-Agent:** Calls `get_recent_deployments` to check recent code/config changes and detect any simultaneous deployments across services.
+  - **Telemetry & Impact Sub-Agent:** Calls `get_service_logs` to pull raw logs and user cohort metadata.
+  - **Deployment Correlation Sub-Agent:** Calls `get_recent_deployments` to check recent code/config changes and detect any simultaneous deployments across services.
 
 ## Stage 2: Sandbox Math — Real-Time Customer Impact & Cohort Isolation
 Never estimate numbers in text. Write and run a Python script in the Daytona sandbox to calculate:
