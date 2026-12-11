@@ -1,0 +1,38 @@
+[
+  {
+    "deploy_id": "dep-2026-1211-v41",
+    "service": "checkout-service",
+    "version": "v4.8.1",
+    "author": "priya.nair",
+    "timestamp": "2026-12-11T09:15:00Z",
+    "file_changed": "checkout/config/db.yaml",
+    "config_diff": "db_pool_max: 25",
+    "commit_msg": "fix: tax rounding on multi-currency carts",
+    "status": "STABLE_PREVIOUS",
+    "rollback_target": "dep-2026-1210-v40"
+  },
+  {
+    "deploy_id": "dep-2026-1211-v42",
+    "service": "checkout-service",
+    "version": "v4.9.0",
+    "author": "rohan.verma",
+    "timestamp": "2026-12-11T14:00:00Z",
+    "file_changed": "checkout/config/db.yaml",
+    "config_diff": "db_pool_max: 5  # lowered during async webhook fanout test",
+    "commit_msg": "feat: async payment webhook fanout",
+    "status": "ACTIVE",
+    "rollback_target": "dep-2026-1211-v41"
+  },
+  {
+    "deploy_id": "dep-2026-1211-v19",
+    "service": "promo-banner-service",
+    "version": "v1.4.2",
+    "author": "ananya.rao",
+    "timestamp": "2026-12-11T14:00:00Z",
+    "file_changed": "promo/cache.py",
+    "config_diff": "cache_ttl: 300",
+    "commit_msg": "chore: holiday banner cache refresh",
+    "status": "ACTIVE",
+    "rollback_target": "dep-2026-1211-v18"
+  }
+]

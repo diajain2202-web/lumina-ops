@@ -1,0 +1,10 @@
+{
+  "primary_log_server": {
+    "status": "ONLINE",
+    "latency_ms": 120
+  },
+  "fallback_archive_server": {
+    "status": "ONLINE",
+    "estimated_scan_seconds": 4
+  }
+}
