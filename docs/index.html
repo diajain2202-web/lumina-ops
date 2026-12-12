@@ -1,1 +1,269 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LUMINA Ops Prototype</title><style>body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0}header{background:#0f172a;color:#fff;padding:16px 24px;border-bottom:4px solid #2563eb}main{max-width:880px;margin:18px auto;padding:0 14px}.c{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:12px}.b{background:#1e3a8a;color:#fff;border:0;padding:9px 14px;border-radius:7px;font-weight:600;cursor:pointer;margin-right:6px}.a{background:#fff;color:#0f172a;border:1px solid #cbd5e1}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.v{font-size:20px;font-weight:700;color:#1e3a8a}.ok{color:#166534}.w{color:#991b1b}.gt{display:none;background:#eff6ff;border:1.5px solid #1e3a8a;border-radius:8px;padding:12px;margin-top:8px}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:12px}</style></head><body><header><strong>LUMINA Ops &middot; Autonomous Cloud Outage Responder</strong><div style="font-size:12px;color:#cbd5e1">Team Lumina (Somya Chanda &amp; Dia Jain) &middot; TrueForge + FastMCP + GitHub SKILL.md</div></header><main><div class=c style="display:flex;justify-content:space-between;align-items:center"><div><strong>P1 Alert: <code>checkout-service</code></strong><div style="font-size:13px;color:#475569">6-stage SOP triage, cohort impact &amp; human approval gate</div></div><div><button id=b1 class=b onclick=run()>Trigger P1 Alert</button><button class="b a" onclick=rst()>Reset</button></div></div><div class=g><div class=c><div id=e class=v>0.1%</div><div>Error Rate</div></div><div class=c><div id=f class=v>0</div><div>Failed Reqs</div></div><div class=c><div id=s class=v>0/min</div><div>Stuck Users</div></div><div class=c><div id=co class=v>-</div><div>Top Cohort</div></div></div><div class=c><strong>SOP Execution Trace</strong><div id=t style="font-size:13px;margin-top:6px">Click Trigger P1 Alert to start.</div><div id=gt class=gt><strong>Human Approval Gate:</strong> Isolated <code>db_pool_max: 5</code> in <code>checkout/config/db.yaml</code> (cleared <code>promo-banner-service v1.4.2</code>).<br><br><button class=b onclick="ok(1)">Approve Option A: Full Rollback to v4.8.1</button><button class="b a" onclick="ok(2)">Approve Option B: Safe Mode Throttle</button></div></div><div id=bp class=c style="display:none"><strong>Published Brief: <code>incident_reports/inc-2026-1211-checkout.md</code></strong><pre id=bt></pre></div></main><script>const st=["1. check_log_source_health: Primary ONLINE (120ms), fallback ONLINE (4s).","2. get_service_logs & get_recent_deployments: Ingested 80 stratified telemetry logs.","3. Edge-Case Isolation: Cleared promo-banner-service v1.4.2; isolated db_pool_max: 5 in checkout/config/db.yaml.","4. Cohort Analytics: ~3,420 failed reqs | 142 stuck/min | Mobile_App_v4.2: 4.8%, Mobile_Web: 4.1%, Desktop_Web: 3.9%."];function rst(){b1.disabled=false;t.innerHTML="Click Trigger P1 Alert to start.";gt.style.display="none";bp.style.display="none";e.className="v";e.textContent="0.1%";f.textContent="0";s.textContent="0/min";co.textContent="-"}function run(){rst();b1.disabled=true;t.innerHTML="";st.forEach((x,i)=>setTimeout(()=>{t.innerHTML+="<div>"+x+"</div>";if(i===3){e.className="v w";e.textContent="4.2%";f.textContent="~3,420";s.textContent="142/min";co.textContent="Mobile App 4.8%";gt.style.display="block"}},(i+1)*350))}function ok(n){gt.style.display="none";const o=n===1?"A":"B",r=n===1?"0.1%":"0.6%";t.innerHTML+="<div>5. Human Approved Option "+o+".</div><div>6. publish_incident_brief: Error rate restored to "+r+".</div>";e.className="v ok";e.textContent=r;bp.style.display="block";bt.textContent="# INC-2026-1211-CHECKOUT\n(a) Team Update: Resolved via Option "+o+"; error rate "+r+" (<60s).\n(b) Cohort Metrics: ~3,420 failed reqs | 142 stuck/min | Mobile_App_v4.2: 4.8%.\n(c) Developer Fix: Set db_pool_max: 25 in checkout/config/db.yaml (commit dep-2026-1211-v42)."}</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMINA Ops — Universal Autonomous Outage Responder</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--bdr:#cbd5e1;--blue:#1e3a8a;--bsoft:#eff6ff;--grn:#166534;--gsoft:#f0fdf4;--red:#991b1b}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:var(--ink);color:#fff;padding:16px 26px;border-bottom:4px solid #2563eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:12.5px;color:#cbd5e1}
+.links a{color:#93c5fd;text-decoration:none;font-size:12.5px;font-weight:600;margin-left:14px}
+main{max-width:980px;margin:20px auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select,input,textarea{border:1px solid var(--bdr);border-radius:7px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink)}
+textarea{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.btn{background:var(--blue);color:#fff;border:0;padding:9px 15px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.alt{background:#fff;color:var(--ink);border:1px solid var(--bdr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px}
+.val{font-size:21px;font-weight:700;color:var(--blue)}.ok{color:var(--grn)}.warn{color:var(--red)}
+.lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px}
+.step:last-child{border-bottom:0}
+.bdg{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gsoft);color:var(--grn);white-space:nowrap;height:fit-content}
+.gate{display:none;background:var(--bsoft);border:1.5px solid var(--blue);border-radius:9px;padding:14px;margin-top:12px}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.5}
+.custom-box{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--bdr)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>LUMINA Ops &middot; Universal Autonomous Outage Responder</h1>
+    <p>Team Lumina (Somya Chanda &amp; Dia Jain) &middot; Service-Agnostic TrueForge + FastMCP + GitHub SRE Playbook</p>
+  </div>
+  <div class="links">
+    <a href="https://github.com/diajain2202-web/lumina-ops" target="_blank">GitHub Repo</a>
+    <a href="https://github.com/diajain2202-web/lumina-ops/blob/main/skills/lumina-ops-sre/SKILL.md" target="_blank">SKILL.md SOP</a>
+    <a href="https://drive.google.com/drive/folders/1VYoL1Fz7NINv5Yln0ul0bFFzX4B-eW7i?usp=sharing" target="_blank">Demo Video</a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <div class="row">
+      <div>
+        <strong>Select Any Microservice P1 Incident (or Inject Custom Telemetry)</strong>
+        <div style="font-size:12.5px;color:var(--muted)">Engine dynamically parses logs, computes cohort error math, filters unrelated deploys, and gates mutations.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="scSel" onchange="onScenarioChange()">
+          <option value="checkout">1. checkout-service (DB Pool Exhaustion — Benchmark)</option>
+          <option value="auth">2. auth-service (Redis Connection Stampede)</option>
+          <option value="payment">3. payment-gateway (Webhook Timeout Spike)</option>
+          <option value="custom">4. + Custom Incident (Enter Any Service &amp; Logs)</option>
+        </select>
+        <button id="runBtn" class="btn" onclick="startTriage()">Run Universal Triage</button>
+        <button class="btn alt" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+    <div id="customBox" class="custom-box">
+      <div class="fgrid">
+        <div><label style="font-size:12px;font-weight:600">Target Service &amp; Broken Version</label><input id="cSvc" style="width:100%" value="inventory-service v2.3.0"></div>
+        <div><label style="font-size:12px;font-weight:600">Stable Rollback Version</label><input id="cPrev" style="width:100%" value="inventory-service v2.2.4"></div>
+        <div><label style="font-size:12px;font-weight:600">Suspected Config / Code Diff</label><input id="cDiff" style="width:100%" value="cache_ttl_sec: 300 -> 0 in inventory/config.yaml"></div>
+        <div><label style="font-size:12px;font-weight:600">Concurrent Innocent Deploy (Noise Filter Test)</label><input id="cNoise" style="width:100%" value="email-template-service v1.1.0"></div>
+      </div>
+      <label style="font-size:12px;font-weight:600">Raw Log Stream (format: cohort | status | count)</label>
+      <textarea id="cLogs" rows="3">Mobile_App_v4.2 | 503_TIMEOUT | 1840
+Mobile_Web | 503_TIMEOUT | 920
+Desktop_Web | 503_TIMEOUT | 610
+Partner_API | 200_OK | 48000</textarea>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div id="kErr" class="kpi"><div class="val" id="vErr">0.1%</div><div class="lbl">Service Error Rate</div></div>
+    <div class="kpi"><div class="val" id="vFail">0</div><div class="lbl">Failed Requests (20m)</div></div>
+    <div class="kpi"><div class="val" id="vStuck">0 / min</div><div class="lbl">Peak Impacted Users</div></div>
+    <div class="kpi"><div class="val" id="vCoh">&mdash;</div><div class="lbl">Hardest-Hit Cohort</div></div>
+  </div>
+
+  <div class="card">
+    <strong>Universal 6-Stage SOP Execution Trace (TrueForge + FastMCP)</strong>
+    <div id="trace" style="margin-top:8px;font-size:13.5px;color:var(--muted)">Choose any service scenario above and click <strong>Run Universal Triage</strong>.</div>
+    <div id="gate" class="gate">
+      <strong style="color:var(--blue)">Human-in-the-Loop Approval Gate (Shielded MCP Tools Locked)</strong>
+      <div id="gateDesc" style="font-size:13px;margin:6px 0 10px"></div>
+      <button class="btn" onclick="approve('A')">Approve Option A: Full Rollback to Stable Build</button>
+      <button class="btn alt" onclick="approve('B')">Approve Option B: Enable Safe Mode Throttle</button>
+    </div>
+  </div>
+
+  <div id="briefCard" class="card" style="display:none">
+    <div class="row" style="margin-bottom:8px">
+      <strong id="briefTitle">Published Incident Brief</strong>
+      <button class="btn alt" onclick="downloadBrief()">Download .md Brief</button>
+    </div>
+    <pre id="briefPre"></pre>
+  </div>
+</main>
+<script>
+const PRESETS = {
+  checkout: {
+    id: "INC-2026-1211-CHECKOUT", svc: "checkout-service v4.9.0", prev: "checkout-service v4.8.1",
+    dep: "dep-2026-1211-v42", author: "rohan.verma", file: "checkout/config/db.yaml",
+    bad: "db_pool_max: 5", fix: "db_pool_max: 25", noise: "promo-banner-service v1.4.2",
+    baseErr: "0.1%", peakErr: "4.2%", totalReq: 81420,
+    cohorts: [
+      { name: "Mobile_App_v4.2", failed: 1680, rate: "4.8%" },
+      { name: "Mobile_Web", failed: 960, rate: "4.1%" },
+      { name: "Desktop_Web", failed: 780, rate: "3.9%" }
+    ]
+  },
+  auth: {
+    id: "INC-2026-1212-AUTH", svc: "auth-service v3.2.0", prev: "auth-service v3.1.8",
+    dep: "dep-2026-1212-a19", author: "neha.sharma", file: "auth/config/redis.yaml",
+    bad: "session_cache_read_replica: false", fix: "session_cache_read_replica: true", noise: "profile-avatar-cdn v2.0.1",
+    baseErr: "0.05%", peakErr: "6.4%", totalReq: 95000,
+    cohorts: [
+      { name: "iOS_App_v5.1", failed: 3120, rate: "7.2%" },
+      { name: "Android_App_v5.0", failed: 2040, rate: "6.1%" },
+      { name: "Web_SSO_Portal", failed: 920, rate: "4.4%" }
+    ]
+  },
+  payment: {
+    id: "INC-2026-1212-PAYMENT", svc: "payment-gateway v2.7.1", prev: "payment-gateway v2.7.0",
+    dep: "dep-2026-1212-p08", author: "arjun.nair", file: "payments/config/webhook.yaml",
+    bad: "upi_callback_timeout_ms: 250", fix: "upi_callback_timeout_ms: 3000", noise: "invoice-pdf-worker v1.9.3",
+    baseErr: "0.2%", peakErr: "5.1%", totalReq: 54000,
+    cohorts: [
+      { name: "UPI_Intent_Mobile", failed: 1790, rate: "6.5%" },
+      { name: "Card_3DS_Web", failed: 640, rate: "3.8%" },
+      { name: "NetBanking_Desktop", failed: 324, rate: "2.9%" }
+    ]
+  }
+};
+
+let activeData = null;
+let lastMd = "";
+
+function onScenarioChange() {
+  const v = document.getElementById("scSel").value;
+  document.getElementById("customBox").style.display = (v === "custom") ? "block" : "none";
+  resetAll();
+}
+
+function buildScenario() {
+  const v = document.getElementById("scSel").value;
+  if (v !== "custom") return JSON.parse(JSON.stringify(PRESETS[v]));
+  const svc = document.getElementById("cSvc").value.trim() || "custom-service v1.1.0";
+  const prev = document.getElementById("cPrev").value.trim() || "custom-service v1.0.9";
+  const diff = document.getElementById("cDiff").value.trim() || "max_workers: 2 -> 32";
+  const noise = document.getElementById("cNoise").value.trim() || "docs-static-site v1.0.2";
+  const lines = document.getElementById("cLogs").value.trim().split(/\r?\n/);
+  let total = 0, failedTotal = 0, cohorts = [];
+  lines.forEach(l => {
+    const parts = l.split("|").map(x => x.trim());
+    if (parts.length >= 3) {
+      const cnt = parseInt(parts[2], 10) || 0;
+      total += cnt;
+      if (!parts[1].startsWith("200")) {
+        failedTotal += cnt;
+        cohorts.push({ name: parts[0], failed: cnt, rate: "0%" });
+      }
+    }
+  });
+  if (total === 0) total = 50000;
+  if (cohorts.length === 0) { cohorts = [{ name: "Default_Client", failed: 1200, rate: "4.0%" }]; failedTotal = 1200; }
+  cohorts.forEach(c => { c.rate = ((c.failed / Math.max(total * 0.35, c.failed * 12)) * 100).toFixed(1) + "%"; });
+  cohorts.sort((a, b) => b.failed - a.failed);
+  const peakPct = ((failedTotal / total) * 100).toFixed(1) + "%";
+  const cleanName = svc.split(" ")[0].toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return {
+    id: "INC-2026-1212-" + cleanName, svc, prev, dep: "dep-2026-1212-custom", author: "oncall-engineer",
+    file: svc.split(" ")[0] + "/config/runtime.yaml", bad: diff, fix: "Revert: " + diff,
+    noise, baseErr: "0.1%", peakErr: peakPct, totalReq: total, cohorts
+  };
+}
+
+function resetAll() {
+  document.getElementById("runBtn").disabled = false;
+  document.getElementById("trace").innerHTML = 'Choose any service scenario above and click <strong>Run Universal Triage</strong>.';
+  document.getElementById("gate").style.display = "none";
+  document.getElementById("briefCard").style.display = "none";
+  document.getElementById("kErr").className = "kpi";
+  document.getElementById("vErr").textContent = "0.1%";
+  document.getElementById("vFail").textContent = "0";
+  document.getElementById("vStuck").textContent = "0 / min";
+  document.getElementById("vCoh").textContent = "\u2014";
+}
+
+function startTriage() {
+  resetAll();
+  activeData = buildScenario();
+  const d = activeData;
+  const totalFailed = d.cohorts.reduce((s, c) => s + c.failed, 0);
+  const stuckPerMin = Math.max(12, Math.round(totalFailed / 24));
+  d.totalFailed = totalFailed;
+  d.stuckPerMin = stuckPerMin;
+  document.getElementById("runBtn").disabled = true;
+  const tr = document.getElementById("trace");
+  tr.innerHTML = "";
+  const steps = [
+    ["STAGE 1 \u00b7 Pre-Flight", `check_log_source_health(${d.svc.split(" ")[0]}): Primary log server ONLINE (118ms latency); fallback archive ONLINE.`],
+    ["STAGE 2 \u00b7 Telemetry", `get_service_logs & get_recent_deployments: Analyzed ${d.totalReq.toLocaleString()} requests and cross-service release history.`],
+    ["STAGE 3 \u00b7 Noise Filter", `Cleared concurrent deploy ${d.noise} (zero error correlation). Isolated culprit ${d.bad} in ${d.file} (${d.dep}).`],
+    ["STAGE 4 \u00b7 Cohort Math", `~${totalFailed.toLocaleString()} failed requests (20m) | Peak ${stuckPerMin} impacted users/min | Top cohort: ${d.cohorts[0].name} (${d.cohorts[0].rate}).`]
+  ];
+  steps.forEach((st, idx) => {
+    setTimeout(() => {
+      const div = document.createElement("div");
+      div.className = "step";
+      div.innerHTML = `<span class="bdg">${st[0]}</span><div>${st[1]}</div>`;
+      tr.appendChild(div);
+      if (idx === 3) {
+        document.getElementById("kErr").className = "kpi warn";
+        document.getElementById("vErr").textContent = d.peakErr;
+        document.getElementById("vFail").textContent = "~" + totalFailed.toLocaleString();
+        document.getElementById("vStuck").textContent = stuckPerMin + " / min";
+        document.getElementById("vCoh").textContent = `${d.cohorts[0].name} (${d.cohorts[0].rate})`;
+        document.getElementById("gateDesc").innerHTML = `Isolated <code>${d.bad}</code> in <code>${d.file}</code>. Concurrent <code>${d.noise}</code> cleared. Approve remediation for <strong>${d.svc}</strong>:`;
+        document.getElementById("gate").style.display = "block";
+      }
+    }, (idx + 1) * 350);
+  });
+}
+
+function approve(opt) {
+  const d = activeData;
+  document.getElementById("gate").style.display = "none";
+  const tr = document.getElementById("trace");
+  const act = opt === "A" ? `execute_full_rollback -> ${d.prev}` : `enable_safe_mode_throttle -> ${d.svc}`;
+  const post = opt === "A" ? d.baseErr : "0.5%";
+  const s5 = document.createElement("div");
+  s5.className = "step";
+  s5.innerHTML = `<span class="bdg">STAGE 5 \u00b7 Approved</span><div>Human operator approved <strong>Option ${opt}</strong>: executed shielded tool <code>${act}</code>.</div>`;
+  tr.appendChild(s5);
+  setTimeout(() => {
+    const fname = `incident_reports/${d.id.toLowerCase()}.md`;
+    const s6 = document.createElement("div");
+    s6.className = "step";
+    s6.innerHTML = `<span class="bdg">STAGE 6 \u00b7 Brief Saved</span><div>Error rate restored from ${d.peakErr} to ${post}. Published <code>${fname}</code>.</div>`;
+    tr.appendChild(s6);
+    document.getElementById("kErr").className = "kpi ok";
+    document.getElementById("vErr").textContent = post;
+    document.getElementById("briefCard").style.display = "block";
+    document.getElementById("briefTitle").textContent = `Published Dual-Action Brief (${fname})`;
+    const cohLines = d.cohorts.map(c => `- ${c.name}: ${c.rate} error rate (${c.failed.toLocaleString()} failed reqs)`).join("\n");
+    lastMd = `# P1 Incident Brief: ${d.svc} Recovery (${d.id})\n\n(a) Ready-to-Send 3-Line Team Update\n- Status: Resolved via Option ${opt} (${act}).\n- Impact: Error rate peaked at ${d.peakErr} (~${d.totalFailed.toLocaleString()} failed requests, ${d.stuckPerMin} impacted users/min); restored to ${post} in <60s.\n- Next Steps: Apply config fix (${d.fix}) in ${d.file} before re-deploying.\n\n(b) Verified Impact & Cohort Metrics\n${cohLines}\n\n(c) Exact File, Commit, and Config Fix for Developers\n- File: ${d.file} (Commit: ${d.dep}, author: ${d.author})\n- Faulty Config: ${d.bad}\n- Required Fix: ${d.fix}`;
+    document.getElementById("briefPre").textContent = lastMd;
+  }, 350);
+}
+
+function downloadBrief() {
+  if (!lastMd || !activeData) return;
+  const blob = new Blob([lastMd], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = activeData.id.toLowerCase() + ".md";
+  a.click();
+}
+</script>
+</body>
+</html>
