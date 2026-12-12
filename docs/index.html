@@ -745,6 +745,7 @@ function resolveFaultInjectionConfig(rawConfig, telemetrySourceType) {
 }
 
 // BUG 2 FIX + Controlled Remediation Execution: Strategy-specific descriptor (FULL_ROLLBACK vs SAFE_MODE_THROTTLE)
+// Strategy-specific remediation descriptor (FULL_ROLLBACK vs SAFE_MODE_THROTTLE)
 function buildRemediationStrategy(opt, d, attemptNum = 1, faultOverride = null) {
   const serviceName = d.svc.split(/\s+/)[0];
   const configRemediationText = d.config.status === "CHANGED" && d.config.proposedCorrection
@@ -758,26 +759,30 @@ function buildRemediationStrategy(opt, d, attemptNum = 1, faultOverride = null) 
     : null;
 
   if (opt === "A") {
+    const executionSucceeded = !injectRemediationFailure;
     return {
       option: "A",
       actionType: "FULL_ROLLBACK",
       toolName: "execute_full_rollback",
       commandSummary: `execute_full_rollback(service="${serviceName}", target_version="${d.prev}")`,
-      activeVersionAfter: injectRemediationFailure ? d.svc : d.prev,
+      activeVersionAfter: executionSucceeded ? d.prev : d.svc,
       attemptedVersion: d.prev,
       isRollback: true,
       attemptNumber: attemptNum,
-      executionSucceeded: !injectRemediationFailure,
+      executionSucceeded,
+      executionOutcomeLabel: executionSucceeded ? "SUCCESS" : "FAILED",
       failureReason,
-      actionHeadline: injectRemediationFailure
-        ? `Attempt #${attemptNum} of FULL_ROLLBACK to ${d.prev} FAILED.`
-        : `Executed FULL_ROLLBACK to stable target version ${d.prev}.`,
-      runtimeOutcome: injectRemediationFailure
-        ? `Remediation execution failed before completing rollback to ${d.prev}; active service version remains ${d.svc}.`
-        : `Service deployment reverted from ${d.svc} to verified stable target version ${d.prev}.`,
+      actionHeadline: executionSucceeded
+        ? `FULL_ROLLBACK to stable target version ${d.prev} succeeded.`
+        : `Attempt #${attemptNum} of FULL_ROLLBACK to ${d.prev} failed.`,
+      runtimeOutcome: executionSucceeded
+        ? `Service deployment reverted from ${d.svc} to stable target version ${d.prev}.`
+        : `Rollback execution failed; active service version remains ${d.svc}.`,
       permanentRemediation: `${configRemediationText} before re-deploying ${d.svc}.`
     };
   }
+
+  const executionSucceeded = !injectRemediationFailure;
   return {
     option: "B",
     actionType: "SAFE_MODE_THROTTLE",
@@ -787,29 +792,31 @@ function buildRemediationStrategy(opt, d, attemptNum = 1, faultOverride = null) 
     attemptedVersion: d.svc,
     isRollback: false,
     attemptNumber: attemptNum,
-    executionSucceeded: !injectRemediationFailure,
+    executionSucceeded,
+    executionOutcomeLabel: executionSucceeded ? "SUCCESS" : "FAILED",
     failureReason,
-    throttleState: injectRemediationFailure
-      ? `FAILED_TO_ACTIVATE (throttle policy not applied on ${d.svc})`
-      : `ACTIVE (adaptive admission rate-limiting and queue shedding enabled on ${d.svc})`,
-    actionHeadline: injectRemediationFailure
-      ? `Attempt #${attemptNum} of SAFE_MODE_THROTTLE on ${d.svc} FAILED.`
-      : `Executed SAFE_MODE_THROTTLE while keeping deployed version ${d.svc} active.`,
-    runtimeOutcome: injectRemediationFailure
-      ? `Throttle activation failed on ${d.svc}; safe mode throttle is NOT active and prior mitigation was not independently verified.`
-      : `Throttle state is ACTIVE on ${d.svc}; concurrency is bounded to shed overload without changing the active deployment version.`,
+    throttleState: executionSucceeded
+      ? `ACTIVE (adaptive admission rate-limiting and queue shedding enabled on ${d.svc})`
+      : `FAILED_TO_ACTIVATE (throttle policy not applied on ${d.svc})`,
+    actionHeadline: executionSucceeded
+      ? `SAFE_MODE_THROTTLE on ${d.svc} succeeded.`
+      : `Attempt #${attemptNum} of SAFE_MODE_THROTTLE on ${d.svc} failed.`,
+    runtimeOutcome: executionSucceeded
+      ? `Throttle state is ACTIVE on ${d.svc}; active deployment version remains ${d.svc}.`
+      : `Throttle activation failed on ${d.svc}; throttle is not active.`,
     permanentRemediation: `${configRemediationText}, verify health, and then lift SAFE_MODE_THROTTLE.`
   };
 }
 
-// BUG 4 FIX + Controlled Health-Check Failure: Fresh post-remediation telemetry collection & threshold verification
+// Fresh post-remediation telemetry collection & threshold verification (kept strictly separate from pre-action metrics)
 function runPostRemediationVerification(d, strategy, verificationMode, faultOverride = null) {
   const fi = faultOverride || resolveFaultInjectionConfig(d.faultInjection, d.metrics.telemetrySourceType);
   const injectHealthFailure = Boolean(fi && fi.active && fi.scenario === "health_check_failure");
   const mode = injectHealthFailure ? "unhealthy" : (verificationMode || "verified");
   const initialErr = d.metrics.globalErrorRatePct;
+  const remediationSucceeded = Boolean(strategy && strategy.executionSucceeded !== false);
 
-  if (strategy && strategy.executionSucceeded === false) {
+  if (!remediationSucceeded) {
     return {
       mode: "remediation_failed",
       telemetryType: d.metrics.telemetrySourceType,
@@ -817,16 +824,16 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: false,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      healthCheckFailed: false,
+      verificationOutcomeLabel: "NOT_EXECUTED",
       failedThresholds: [],
       errorRateImproved: false,
       metrics: {
-        errorRatePct: d.metrics.globalErrorRatePct,
-        errorRateStr: d.metrics.globalErrorRateStr,
-        successRatePct: d.metrics.globalSuccessRatePct,
-        successRateStr: d.metrics.globalSuccessRateStr,
+        errorRatePct: null,
+        errorRateStr: "NOT_COLLECTED (remediation failed)",
+        successRatePct: null,
+        successRateStr: "NOT_COLLECTED",
         latencyMs: null,
-        latencyStr: "NOT_VERIFIED (remediation execution failed)",
+        latencyStr: "NOT_VERIFIED",
         serviceHealth: "DEGRADED"
       },
       checks: {
@@ -836,9 +843,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
         serviceHealthPass: false
       },
       evidence: [
-        `Attempted Action: ${strategy.actionType} (${strategy.commandSummary}).`,
-        `Remediation Failure Reason: ${strategy.failureReason}`,
-        `Post-remediation recovery NOT confirmed: mitigation was not independently verified because remediation execution failed.`
+        `Post-action telemetry & health verification not confirmed because remediation execution failed: ${strategy.failureReason}`
       ]
     };
   }
@@ -865,7 +870,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: true,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      healthCheckFailed: true,
+      verificationOutcomeLabel: "FAILED",
       failedThresholds,
       errorRateImproved: observedErr < initialErr,
       metrics: {
@@ -884,9 +889,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
         serviceHealthPass
       },
       evidence: [
-        `Post-remediation health probe (${d.metrics.telemetrySourceType}): serviceHealth=UNHEALTHY (FAIL != ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
-        `Failed Health Thresholds: ${failedThresholds.join("; ")}.`,
-        `Verification Verdict: RECOVERY_FAILED — post-remediation health check returned UNHEALTHY; successful recovery verdict withheld.`
+        `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, p95_latency=${observedLatency}ms, service_health=UNHEALTHY.`
       ]
     };
   }
@@ -901,7 +904,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: false,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      healthCheckFailed: false,
+      verificationOutcomeLabel: "UNVERIFIED",
       failedThresholds: [
         `independent_health_check=UNAVAILABLE (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`,
         `p95_latency=UNAVAILABLE (required <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`
@@ -913,7 +916,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
         successRatePct: observedSuccess,
         successRateStr: observedSuccess + "%",
         latencyMs: null,
-        latencyStr: "UNAVAILABLE (health probe unreachable)",
+        latencyStr: "UNAVAILABLE",
         serviceHealth: "UNAVAILABLE"
       },
       checks: {
@@ -923,9 +926,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
         serviceHealthPass: false
       },
       evidence: [
-        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate dropped from ${d.metrics.globalErrorRateStr} to ${observedErr}% (threshold <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess}% (threshold >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
-        `Independent service health & latency check: UNAVAILABLE (probe timed out; threshold <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms & ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
-        `Verification Verdict: UNCONFIRMED — reduced error rate alone does not confirm full recovery without independent health verification.`
+        `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, independent health probe unavailable.`
       ]
     };
   }
@@ -941,7 +942,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: true,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      healthCheckFailed: true,
+      verificationOutcomeLabel: "FAILED",
       failedThresholds: [
         `p95_latency=${observedLatency}ms (exceeds max <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`,
         `service_health=DEGRADED (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`
@@ -963,9 +964,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
         serviceHealthPass: false
       },
       evidence: [
-        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), success rate ${observedSuccess}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
-        `Independent health & latency check: P95 latency ${observedLatency}ms (FAIL > ${RECOVERY_THRESHOLDS.maxLatencyMs}ms), service health DEGRADED (FAIL != ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
-        `Verification Verdict: NOT CONFIRMED — service remains in recovery due to threshold breaches.`
+        `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, p95_latency=${observedLatency}ms, service_health=DEGRADED.`
       ]
     };
   }
@@ -986,7 +985,7 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
     independentHealthVerified: true,
     recoveryConfirmed: allPassed,
     allThresholdsPassed: allPassed,
-    healthCheckFailed: false,
+    verificationOutcomeLabel: allPassed ? "PASSED" : "FAILED",
     failedThresholds: [],
     errorRateImproved: observedErr < initialErr,
     metrics: {
@@ -1005,14 +1004,12 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       serviceHealthPass
     },
     evidence: [
-      `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
-      `Independent health & latency check: P95 latency ${observedLatency}ms (PASS <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms), service health HEALTHY (PASS == ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
-      `Verification Verdict: CONFIRMED — all recovery thresholds verified.`
+      `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, p95_latency=${observedLatency}ms, service_health=HEALTHY.`
     ]
   };
 }
 
-// BUG 3 FIX + Failure/Unhealthy States: MITIGATED | RECOVERING | RECOVERY_FAILED | UNHEALTHY | REMEDIATION_FAILED | RESOLVED
+// Explicit incident lifecycle states: REMEDIATION_FAILED | RECOVERY_FAILED | MITIGATED | RECOVERING | RESOLVED
 function determineIncidentStatus(strategy, verification) {
   if (strategy && strategy.executionSucceeded === false) {
     return "REMEDIATION_FAILED";
@@ -1034,95 +1031,85 @@ function determineIncidentStatus(strategy, verification) {
 
 function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) {
   const m = d.metrics;
+  const v = verification;
+  const remOutcome = strategy.executionSucceeded === false ? "FAILED" : "SUCCESS";
+  const verOutcome = v.recoveryConfirmed
+    ? "PASSED"
+    : (v.independentHealthVerified ? "FAILED" : (v.freshTelemetryCollected ? "UNVERIFIED" : "NOT_EXECUTED"));
+
   const cohLines = m.cohorts.length > 0
     ? m.cohorts.map(c =>
         `- ${c.name}: ${c.errorRateStr} error rate (${c.failed.toLocaleString()} failed, ${c.succeeded.toLocaleString()} successful, ${c.total.toLocaleString()} total requests)`
       ).join("\n")
     : "- No valid telemetry records parsed (empty or malformed stream).";
 
-  const verificationBlock = verification.evidence.map(line => `- ${line}`).join("\n");
-  const failedThresholdsLine = verification.failedThresholds && verification.failedThresholds.length > 0
-    ? `- Failed Health Thresholds: ${verification.failedThresholds.join("; ")}`
-    : `- Failed Health Thresholds: None`;
+  const failedThresholdsText = v.failedThresholds && v.failedThresholds.length > 0
+    ? v.failedThresholds.join("; ")
+    : "None";
 
-  const configBlock = d.config.status === "CHANGED" && d.config.proposedCorrection
+  const preActionSummary = `Pre-action telemetry (${m.telemetrySourceType}): ${m.totalRequests.toLocaleString()} total requests, ${m.totalFailed.toLocaleString()} failed requests, ${m.totalSucceeded.toLocaleString()} successful requests, ${m.globalErrorRateStr} error rate (${m.globalSuccessRateStr} success rate)`;
+
+  const postActionSummary = v.freshTelemetryCollected
+    ? `Post-action telemetry (${v.telemetryType}): error rate ${v.metrics.errorRateStr}, success rate ${v.metrics.successRateStr}, p95 latency ${v.metrics.latencyStr}, service health ${v.metrics.serviceHealth} (post-action request/failure counts not fabricated)`
+    : `Post-action telemetry (${v.telemetryType}): not collected because remediation execution failed`;
+
+  const actionSection = strategy.executionSucceeded === false
     ? [
-        `- Configuration Diff Status: ${d.config.status}`,
-        `- Original Configuration Diff (Evidence): \`${d.config.originalDiff}\` (faulty value: \`${d.config.faultyValue}\`, intended value: \`${d.config.intendedValue}\`)`,
-        `- Required Fix: \`${d.config.proposedCorrection}\``
+        `- Attempted Action: ${strategy.actionType} (\`${strategy.commandSummary}\`, attempt #${strategy.attemptNumber || 1})`,
+        `- Remediation execution: FAILED`,
+        `- Failure Reason: ${strategy.failureReason}`,
+        `- Active Service Version After Attempt: ${strategy.activeVersionAfter}`
       ].join("\n")
-    : [
-        `- Configuration Diff Status: ${d.config.status}`,
-        `- Supplied Configuration Diff: \`${d.config.originalDiff}\``,
-        `- Assessment: ${d.config.explanation}`
-      ].join("\n");
+    : strategy.actionType === "FULL_ROLLBACK"
+      ? [
+          `- Selected Action: FULL_ROLLBACK (\`${strategy.commandSummary}\`)`,
+          `- Remediation execution: SUCCESS`,
+          `- Rollback Target & Result: target version ${strategy.activeVersionAfter}; ${strategy.runtimeOutcome}`
+        ].join("\n")
+      : [
+          `- Selected Action: SAFE_MODE_THROTTLE (\`${strategy.commandSummary}\`)`,
+          `- Remediation execution: SUCCESS`,
+          `- Active Version & Throttle State: version ${strategy.activeVersionAfter} retained; ${strategy.throttleState}`
+        ].join("\n");
 
   const permFixLine = d.config.status === "CHANGED" && d.config.proposedCorrection
-    ? `\`${d.config.proposedCorrection}\` in \`${d.config.file}\``
+    ? `\`${d.config.proposedCorrection}\` in \`${d.config.file}\` (faulty \`${d.config.faultyValue}\` -> intended \`${d.config.intendedValue}\`)`
     : `None required (${d.config.status} — ${d.config.explanation})`;
-
-  let strategyBlock;
-  if (strategy.executionSucceeded === false) {
-    strategyBlock = [
-      `- Attempted Action: ${strategy.actionType} (\`${strategy.commandSummary}\`, Attempt #${strategy.attemptNumber || 1})`,
-      `- Execution Outcome: FAILED — ${strategy.failureReason}`,
-      `- Active Service Version After Failed Attempt: ${strategy.activeVersionAfter} (attempted target: ${strategy.attemptedVersion})`,
-      `- Mitigation Status: NOT_VERIFIED (neither RESOLVED nor MITIGATED because remediation execution failed)`,
-      `- Permanent Configuration Remediation (Apply Separately): ${permFixLine}`
-    ].join("\n");
-  } else if (strategy.actionType === "FULL_ROLLBACK") {
-    strategyBlock = [
-      `- Selected Action: FULL_ROLLBACK (\`${strategy.commandSummary}\`)`,
-      `- Stable Target Version: ${strategy.activeVersionAfter}`,
-      `- Rollback Result: ${strategy.runtimeOutcome}`,
-      `- Permanent Configuration Remediation (Apply Separately): ${permFixLine}`
-    ].join("\n");
-  } else {
-    strategyBlock = [
-      `- Selected Action: SAFE_MODE_THROTTLE (\`${strategy.commandSummary}\`)`,
-      `- Active Service Version Retained: ${strategy.activeVersionAfter} (currently deployed version kept active; no version reversion performed)`,
-      `- Throttle State & Mitigation Outcome: ${strategy.throttleState}. ${strategy.runtimeOutcome}`,
-      `- Permanent Configuration Correction (Apply Separately): ${permFixLine}`
-    ].join("\n");
-  }
 
   const highRateText = m.highestErrorRateCohort
     ? `${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr} — ${m.highestErrorRateCohort.failed.toLocaleString()} / ${m.highestErrorRateCohort.total.toLocaleString()} reqs)`
-    : "N/A (no telemetry)";
+    : "N/A";
   const highVolText = m.highestFailureVolumeCohort
     ? `${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()} failed reqs — ${m.highestFailureVolumeCohort.errorRateStr})`
-    : "N/A (no telemetry)";
-
-  const recoverySummaryLine = verification.recoveryConfirmed
-    ? `post-action error rate ${verification.metrics.errorRateStr}, health ${verification.metrics.serviceHealth} (RECOVERY_CONFIRMED)`
-    : `recovery NOT confirmed (health: ${verification.metrics.serviceHealth}, post-action error rate: ${verification.metrics.errorRateStr})`;
+    : "N/A";
 
   return [
     `# P1 Incident Brief: ${d.svc} (${d.id})`,
     ``,
-    `## (a) Ready-to-Send Executive & Team Update`,
-    `- Incident Status: ${incidentStatus}`,
-    `- Telemetry Provenance: ${m.telemetrySourceType} (${m.isSynthetic ? "Simulated/Synthetic benchmark telemetry — not live production stream" : "Live production telemetry"})`,
-    `- Remediation Strategy: ${strategy.actionType} — ${strategy.actionHeadline}`,
-    `- Impact Summary: Peak global error rate ${m.globalErrorRateStr} (success rate ${m.globalSuccessRateStr}; ${m.totalFailed.toLocaleString()} failed / ${m.totalRequests.toLocaleString()} total requests, ~${d.stuckPerMin} impacted users/min); ${recoverySummaryLine}.`,
-    `- Next Steps: ${strategy.permanentRemediation}`,
+    `## (a) Summary & Status`,
+    `- Final incident status: ${incidentStatus}`,
+    `- Remediation execution: ${remOutcome}`,
+    `- Recovery verification: ${verOutcome}`,
+    `- ${preActionSummary}`,
+    `- ${postActionSummary}`,
+    `- Permanent configuration remediation: ${permFixLine}`,
     ``,
-    `## (b) Remediation Action & Post-Remediation Verification`,
-    strategyBlock,
-    `- Independent Health Verification Confirmed: ${verification.recoveryConfirmed ? "YES" : "NO"}`,
-    failedThresholdsLine,
-    verificationBlock,
+    `## (b) Remediation & Recovery Verification`,
+    actionSection,
+    `- Recovery verification: ${verOutcome}`,
+    `- Failed health thresholds: ${failedThresholdsText}`,
+    `- Verification probe: ${v.evidence[0]}`,
     ``,
-    `## (c) Verified Impact & Cohort Metrics (${m.telemetrySourceType})`,
-    `- Total Requests: ${m.totalRequests.toLocaleString()} | Failed Requests: ${m.totalFailed.toLocaleString()} | Successful Requests: ${m.totalSucceeded.toLocaleString()} | Global Error Rate: ${m.globalErrorRateStr} | Global Success Rate: ${m.globalSuccessRateStr} (Reconciled: ${m.reconciled ? "YES" : "NO"})`,
-    `- Highest Error-Rate Cohort: ${highRateText}`,
-    `- Highest Failure-Volume Cohort: ${highVolText}`,
+    `## (c) Pre-Action Incident Telemetry & Cohort Breakdown`,
+    `- ${preActionSummary} (Reconciled: ${m.reconciled ? "YES" : "NO"})`,
+    `- Highest error-rate cohort: ${highRateText}`,
+    `- Highest failure-volume cohort: ${highVolText}`,
     cohLines,
     ``,
-    `## (d) Incident Evidence & Configuration Analysis`,
-    `- Target File: \`${d.config.file}\` (Commit: \`${d.dep}\`, author: \`${d.author}\`)`,
-    `- Cleared Concurrent Deployment (No Fault): \`${d.noise}\``,
-    configBlock
+    `## (d) Incident Evidence`,
+    `- Target file: \`${d.config.file}\` (Commit: \`${d.dep}\`, author: \`${d.author}\`)`,
+    `- Cleared concurrent deployment: \`${d.noise}\``,
+    `- Configuration diff: \`${d.config.originalDiff}\``
   ].join("\n");
 }
 
@@ -1351,7 +1338,7 @@ function approve(opt, isRetry = false) {
 
     const kErr = document.getElementById("kErr");
     kErr.className = incidentStatus === "RESOLVED" ? "kpi ok" : "kpi mid";
-    document.getElementById("lErr").textContent = `Post-Action Status (${incidentStatus})`;
+    document.getElementById("lErr").textContent = `Post-Action Error Rate (${incidentStatus})`;
     document.getElementById("vErr").textContent = verification.metrics.errorRateStr;
 
     document.getElementById("briefCard").style.display = "block";
