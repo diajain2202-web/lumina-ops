@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LUMINA Ops — Universal Autonomous Outage Responder</title>
 <style>
-:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--bdr:#cbd5e1;--blue:#1e3a8a;--bsoft:#eff6ff;--grn:#166534;--gsoft:#f0fdf4;--red:#991b1b}
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--bdr:#cbd5e1;--blue:#1e3a8a;--bsoft:#eff6ff;--grn:#166534;--gsoft:#f0fdf4;--red:#991b1b;--amb:#92400e;--asoft:#fffbeb}
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45}
 header{background:var(--ink);color:#fff;padding:16px 26px;border-bottom:4px solid #2563eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
@@ -21,15 +21,17 @@ textarea{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font
 .alt{background:#fff;color:var(--ink);border:1px solid var(--bdr)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
 .kpi{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px}
-.val{font-size:21px;font-weight:700;color:var(--blue)}.ok{color:var(--grn)}.warn{color:var(--red)}
+.val{font-size:20px;font-weight:700;color:var(--blue)}.ok{color:var(--grn)}.warn{color:var(--red)}.mid{color:var(--amb)}
 .lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:2px}
 .step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px}
 .step:last-child{border-bottom:0}
 .bdg{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gsoft);color:var(--grn);white-space:nowrap;height:fit-content}
+.bdg.amb{background:var(--asoft);color:var(--amb)}
 .gate{display:none;background:var(--bsoft);border:1.5px solid var(--blue);border-radius:9px;padding:14px;margin-top:12px}
 pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.5}
 .custom-box{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--bdr)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#e2e8f0;color:#1e293b;margin-left:6px}
 </style>
 </head>
 <body>
@@ -41,7 +43,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:a
   <div class="links">
     <a href="https://github.com/diajain2202-web/lumina-ops" target="_blank">GitHub Repo</a>
     <a href="https://github.com/diajain2202-web/lumina-ops/blob/main/skills/lumina-ops-sre/SKILL.md" target="_blank">SKILL.md SOP</a>
-    <a href="https://drive.google.com/drive/folders/1VYoL1Fz7NINv5Yln0uI0bFFzX4B-eW7i?usp=sharing" target="_blank">Demo Video</a>
+    <a href="https://drive.google.com/drive/folders/1VYoL1Fz7NINv5Yln0ul0bFFzX4B-eW7i?usp=sharing" target="_blank">Demo Video</a>
   </div>
 </header>
 <main>
@@ -49,7 +51,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:a
     <div class="row">
       <div>
         <strong>Select Any Microservice P1 Incident (or Inject Custom Telemetry)</strong>
-        <div style="font-size:12.5px;color:var(--muted)">Engine dynamically parses logs, computes cohort error math, filters unrelated deploys, and gates mutations.</div>
+        <div style="font-size:12.5px;color:var(--muted)">Dynamically parses config diffs, computes per-cohort denominators, isolates noise deploys, and verifies recovery.</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <select id="scSel" onchange="onScenarioChange()">
@@ -66,26 +68,38 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:a
       <div class="fgrid">
         <div><label style="font-size:12px;font-weight:600">Target Service &amp; Broken Version</label><input id="cSvc" style="width:100%" value="inventory-service v2.3.0"></div>
         <div><label style="font-size:12px;font-weight:600">Stable Rollback Version</label><input id="cPrev" style="width:100%" value="inventory-service v2.2.4"></div>
-        <div><label style="font-size:12px;font-weight:600">Suspected Config / Code Diff</label><input id="cDiff" style="width:100%" value="cache_ttl_sec: 300 -> 0 in inventory/config.yaml"></div>
+        <div><label style="font-size:12px;font-weight:600">Suspected Config Change (key: old -&gt; new)</label><input id="cDiff" style="width:100%" value="connection_pool_size: 200 -> 5 in inventory/config.yaml"></div>
         <div><label style="font-size:12px;font-weight:600">Concurrent Innocent Deploy (Noise Filter Test)</label><input id="cNoise" style="width:100%" value="email-template-service v1.1.0"></div>
       </div>
-      <label style="font-size:12px;font-weight:600">Raw Log Stream (format: cohort | status | count)</label>
-      <textarea id="cLogs" rows="3">Mobile_App_v4.2 | 503_TIMEOUT | 1840
+      <label style="font-size:12px;font-weight:600">Raw Telemetry Stream (format: cohort | status | count)</label>
+      <textarea id="cLogs" rows="4">Mobile_App_v4.2 | 503_TIMEOUT | 1840
+Mobile_App_v4.2 | 200_OK | 38160
 Mobile_Web | 503_TIMEOUT | 920
-Desktop_Web | 503_TIMEOUT | 610
-Partner_API | 200_OK | 48000</textarea>
+Mobile_Web | 200_OK | 19080
+Partner_API | 503_TIMEOUT | 500
+Partner_API | 200_OK | 2000</textarea>
     </div>
   </div>
 
   <div class="grid">
-    <div id="kErr" class="kpi"><div class="val" id="vErr">0.1%</div><div class="lbl">Service Error Rate</div></div>
-    <div class="kpi"><div class="val" id="vFail">0</div><div class="lbl">Failed Requests (20m)</div></div>
-    <div class="kpi"><div class="val" id="vStuck">0 / min</div><div class="lbl">Peak Impacted Users</div></div>
-    <div class="kpi"><div class="val" id="vCoh">&mdash;</div><div class="lbl">Hardest-Hit Cohort</div></div>
+    <div id="kErr" class="kpi"><div class="val" id="vErr">0.1%</div><div class="lbl" id="lErr">Service Error Rate</div></div>
+    <div class="kpi"><div class="val" id="vFail">0</div><div class="lbl">Total Failed Requests</div></div>
+    <div class="kpi"><div class="val" id="vCohRate">&mdash;</div><div class="lbl">Highest Error-Rate Cohort</div></div>
+    <div class="kpi"><div class="val" id="vCohVol">&mdash;</div><div class="lbl">Highest Failure-Volume Cohort</div></div>
   </div>
 
   <div class="card">
-    <strong>Universal 6-Stage SOP Execution Trace (TrueForge + FastMCP)</strong>
+    <div class="row">
+      <strong>Universal 6-Stage SOP Execution Trace (TrueForge + FastMCP)<span id="telBadge" class="pill">SYNTHETIC TELEMETRY</span></strong>
+      <div style="font-size:12px;color:var(--muted)">
+        Post-Action Health Check:
+        <select id="verifySel" style="padding:4px 8px;font-size:12px">
+          <option value="verified">Independent Health Check: Enabled (Healthy)</option>
+          <option value="unverified">Independent Health Check: Unavailable / Unverified</option>
+          <option value="degraded">Independent Health Check: Latency / Health Degraded</option>
+        </select>
+      </div>
+    </div>
     <div id="trace" style="margin-top:8px;font-size:13.5px;color:var(--muted)">Choose any service scenario above and click <strong>Run Universal Triage</strong>.</div>
     <div id="gate" class="gate">
       <strong style="color:var(--blue)">Human-in-the-Loop Approval Gate (Shielded MCP Tools Locked)</strong>
@@ -104,44 +118,435 @@ Partner_API | 200_OK | 48000</textarea>
   </div>
 </main>
 <script>
+const RECOVERY_THRESHOLDS = {
+  maxErrorRatePct: 1.0,
+  minSuccessRatePct: 99.0,
+  maxLatencyMs: 250,
+  requiredServiceHealth: "HEALTHY"
+};
+
 const PRESETS = {
   checkout: {
-    id: "INC-2026-1211-CHECKOUT", svc: "checkout-service v4.9.0", prev: "checkout-service v4.8.1",
-    dep: "dep-2026-1211-v42", author: "rohan.verma", file: "checkout/config/db.yaml",
-    bad: "db_pool_max: 5", fix: "db_pool_max: 25", noise: "promo-banner-service v1.4.2",
-    baseErr: "0.1%", peakErr: "4.2%", totalReq: 81420,
-    cohorts: [
-      { name: "Mobile_App_v4.2", failed: 1680, rate: "4.8%" },
-      { name: "Mobile_Web", failed: 960, rate: "4.1%" },
-      { name: "Desktop_Web", failed: 780, rate: "3.9%" }
-    ]
+    id: "INC-2026-1211-CHECKOUT",
+    svc: "checkout-service v4.9.0",
+    prev: "checkout-service v4.8.1",
+    dep: "dep-2026-1211-v42",
+    author: "rohan.verma",
+    defaultFile: "checkout/config/db.yaml",
+    rawDiff: "db_pool_max: 25 -> 5 in checkout/config/db.yaml",
+    noise: "promo-banner-service v1.4.2",
+    telemetrySourceType: "SYNTHETIC",
+    rawLogs: [
+      "Mobile_App_v4.2 | 200_OK | 33320",
+      "Mobile_App_v4.2 | 503_DB_POOL_TIMEOUT | 1680",
+      "Mobile_Web | 200_OK | 22455",
+      "Mobile_Web | 503_DB_POOL_TIMEOUT | 960",
+      "Desktop_Web | 200_OK | 19220",
+      "Desktop_Web | 503_DB_POOL_TIMEOUT | 780"
+    ].join("
+")
   },
   auth: {
-    id: "INC-2026-1212-AUTH", svc: "auth-service v3.2.0", prev: "auth-service v3.1.8",
-    dep: "dep-2026-1212-a19", author: "neha.sharma", file: "auth/config/redis.yaml",
-    bad: "session_cache_read_replica: false", fix: "session_cache_read_replica: true", noise: "profile-avatar-cdn v2.0.1",
-    baseErr: "0.05%", peakErr: "6.4%", totalReq: 95000,
-    cohorts: [
-      { name: "iOS_App_v5.1", failed: 3120, rate: "7.2%" },
-      { name: "Android_App_v5.0", failed: 2040, rate: "6.1%" },
-      { name: "Web_SSO_Portal", failed: 920, rate: "4.4%" }
-    ]
+    id: "INC-2026-1212-AUTH",
+    svc: "auth-service v3.2.0",
+    prev: "auth-service v3.1.8",
+    dep: "dep-2026-1212-a19",
+    author: "neha.sharma",
+    defaultFile: "auth/config/redis.yaml",
+    rawDiff: "session_cache_read_replica: true -> false in auth/config/redis.yaml",
+    noise: "profile-avatar-cdn v2.0.1",
+    telemetrySourceType: "SYNTHETIC",
+    rawLogs: [
+      "iOS_App_v5.1 | 200_OK | 40213",
+      "iOS_App_v5.1 | 502_REDIS_CONN | 3120",
+      "Android_App_v5.0 | 200_OK | 31403",
+      "Android_App_v5.0 | 502_REDIS_CONN | 2040",
+      "Web_SSO_Portal | 200_OK | 19989",
+      "Web_SSO_Portal | 502_REDIS_CONN | 920"
+    ].join("
+")
   },
   payment: {
-    id: "INC-2026-1212-PAYMENT", svc: "payment-gateway v2.7.1", prev: "payment-gateway v2.7.0",
-    dep: "dep-2026-1212-p08", author: "arjun.nair", file: "payments/config/webhook.yaml",
-    bad: "upi_callback_timeout_ms: 250", fix: "upi_callback_timeout_ms: 3000", noise: "invoice-pdf-worker v1.9.3",
-    baseErr: "0.2%", peakErr: "5.1%", totalReq: 54000,
-    cohorts: [
-      { name: "UPI_Intent_Mobile", failed: 1790, rate: "6.5%" },
-      { name: "Card_3DS_Web", failed: 640, rate: "3.8%" },
-      { name: "NetBanking_Desktop", failed: 324, rate: "2.9%" }
-    ]
+    id: "INC-2026-1212-PAYMENT",
+    svc: "payment-gateway v2.7.1",
+    prev: "payment-gateway v2.7.0",
+    dep: "dep-2026-1212-p08",
+    author: "arjun.nair",
+    defaultFile: "payments/config/webhook.yaml",
+    rawDiff: "upi_callback_timeout_ms: 3000 -> 250 in payments/config/webhook.yaml",
+    noise: "invoice-pdf-worker v1.9.3",
+    telemetrySourceType: "SYNTHETIC",
+    rawLogs: [
+      "UPI_Intent_Mobile | 200_OK | 25748",
+      "UPI_Intent_Mobile | 504_WEBHOOK_TIMEOUT | 1790",
+      "Card_3DS_Web | 200_OK | 16202",
+      "Card_3DS_Web | 504_WEBHOOK_TIMEOUT | 640",
+      "NetBanking_Desktop | 200_OK | 10848",
+      "NetBanking_Desktop | 504_WEBHOOK_TIMEOUT | 324"
+    ].join("
+")
   }
 };
 
 let activeData = null;
 let lastMd = "";
+
+// BUG 1 FIX: Structured configuration diff parser and reverse-direction generator
+function parseConfigChange(rawInput, fallbackFile) {
+  const input = (rawInput || "").trim();
+  const defaultTarget = (fallbackFile || "config/runtime.yaml").trim();
+  if (!input) {
+    return {
+      valid: false,
+      key: "unknown_key",
+      oldValue: "",
+      newValue: "",
+      faultyValue: "",
+      intendedValue: "",
+      file: defaultTarget,
+      originalDiff: "(missing configuration input)",
+      proposedCorrection: "Manual configuration inspection required (no valid key: old -> new diff provided)",
+      validationError: "Empty configuration input"
+    };
+  }
+
+  let working = input;
+  let targetFile = defaultTarget;
+  const fileMatch = working.match(/\s+in\s+([a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+)\s*$/i);
+  if (fileMatch) {
+    targetFile = fileMatch[1].trim();
+    working = working.slice(0, fileMatch.index).trim();
+  }
+
+  const arrowMatch = working.match(/^([a-zA-Z_][a-zA-Z0-9_.-]*)\s*(?::|=)\s*(.+?)\s*(?:->|=>|→|to)\s*(.+)$/i);
+  if (!arrowMatch) {
+    return {
+      valid: false,
+      key: working,
+      oldValue: "",
+      newValue: "",
+      faultyValue: working,
+      intendedValue: "",
+      file: targetFile,
+      originalDiff: input,
+      proposedCorrection: `Manual review required for '${working}' in ${targetFile} (expected 'key: oldValue -> newValue')`,
+      validationError: "Configuration change must specify both oldValue and newValue (key: old -> new)"
+    };
+  }
+
+  const key = arrowMatch[1].trim();
+  const oldValue = arrowMatch[2].trim();
+  const newValue = arrowMatch[3].trim();
+  const validKey = /^[a-zA-Z_][a-zA-Z0-9_.-]*$/.test(key);
+  const validFile = /^[a-zA-Z0-9_./-]+\.[a-zA-Z0-9]+$/.test(targetFile);
+  const validValues = oldValue.length > 0 && newValue.length > 0 && oldValue !== newValue;
+
+  if (!validKey || !validFile || !validValues) {
+    return {
+      valid: false,
+      key,
+      oldValue,
+      newValue,
+      faultyValue: newValue,
+      intendedValue: oldValue,
+      file: targetFile,
+      originalDiff: `${key}: ${oldValue} -> ${newValue}`,
+      proposedCorrection: `Validation failed for '${key}' in '${targetFile}' (oldValue='${oldValue}', newValue='${newValue}')`,
+      validationError: "Invalid configuration target or identical old/new values"
+    };
+  }
+
+  return {
+    valid: true,
+    key,
+    oldValue,
+    newValue,
+    faultyValue: newValue,
+    intendedValue: oldValue,
+    file: targetFile,
+    originalDiff: `${key}: ${oldValue} -> ${newValue}`,
+    proposedCorrection: `${key}: ${newValue} -> ${oldValue}`,
+    validationError: null
+  };
+}
+
+// BUG 5 FIX: Independent per-cohort aggregation, validated denominators, and dual ranking
+function aggregateCohortMetrics(rawLogText, telemetrySourceType) {
+  const sourceType = telemetrySourceType === "LIVE" ? "LIVE" : "SYNTHETIC";
+  const lines = (rawLogText || "").trim().split(/?
+/).filter(l => l.trim().length > 0);
+  const cohortMap = new Map();
+
+  for (const line of lines) {
+    const parts = line.includes("|")
+      ? line.split("|").map(s => s.trim())
+      : line.split(",").map(s => s.trim());
+    if (parts.length < 3) continue;
+
+    const cohortName = parts[0];
+    const statusToken = parts[1].toUpperCase();
+    const count = parseInt(parts[2], 10);
+    if (!cohortName || Number.isNaN(count) || count < 0) continue;
+
+    if (!cohortMap.has(cohortName)) {
+      cohortMap.set(cohortName, { name: cohortName, succeeded: 0, failed: 0, total: 0, errorRatePct: 0, errorRateStr: "0.0%" });
+    }
+    const entry = cohortMap.get(cohortName);
+    const isSuccess = /^2\d\d/.test(statusToken) || statusToken === "OK" || statusToken === "SUCCESS";
+    if (isSuccess) {
+      entry.succeeded += count;
+    } else {
+      entry.failed += count;
+    }
+  }
+
+  if (cohortMap.size === 0) {
+    cohortMap.set("Default_Client", { name: "Default_Client", succeeded: 9500, failed: 500, total: 10000, errorRatePct: 5.0, errorRateStr: "5.0%" });
+  }
+
+  const cohorts = Array.from(cohortMap.values()).map(c => {
+    c.total = c.succeeded + c.failed;
+    const rawPct = c.total > 0 ? (c.failed / c.total) * 100 : 0;
+    c.errorRatePct = Math.min(100, Math.max(0, Number(rawPct.toFixed(2))));
+    c.errorRateStr = c.errorRatePct.toFixed(1) + "%";
+    return c;
+  });
+
+  const totalRequests = cohorts.reduce((acc, c) => acc + c.total, 0);
+  const totalFailed = cohorts.reduce((acc, c) => acc + c.failed, 0);
+  const totalSucceeded = cohorts.reduce((acc, c) => acc + c.succeeded, 0);
+  const globalErrorRatePct = totalRequests > 0 ? Number(((totalFailed / totalRequests) * 100).toFixed(2)) : 0;
+  const globalErrorRateStr = globalErrorRatePct.toFixed(1) + "%";
+
+  const byErrorRate = [...cohorts].sort((a, b) => b.errorRatePct - a.errorRatePct || b.failed - a.failed);
+  const byFailureVolume = [...cohorts].sort((a, b) => b.failed - a.failed || b.errorRatePct - a.errorRatePct);
+
+  return {
+    telemetrySourceType: sourceType,
+    isSynthetic: sourceType !== "LIVE",
+    cohorts: byFailureVolume,
+    totalRequests,
+    totalSucceeded,
+    totalFailed,
+    globalErrorRatePct,
+    globalErrorRateStr,
+    highestErrorRateCohort: byErrorRate[0],
+    highestFailureVolumeCohort: byFailureVolume[0]
+  };
+}
+
+// BUG 2 FIX: Strategy-specific remediation descriptor (FULL_ROLLBACK vs SAFE_MODE_THROTTLE)
+function buildRemediationStrategy(opt, d) {
+  const serviceName = d.svc.split(/\s+/)[0];
+  if (opt === "A") {
+    return {
+      option: "A",
+      actionType: "FULL_ROLLBACK",
+      toolName: "execute_full_rollback",
+      commandSummary: `execute_full_rollback(service="${serviceName}", target_version="${d.prev}")`,
+      activeVersionAfter: d.prev,
+      isRollback: true,
+      actionHeadline: `Executed FULL_ROLLBACK to stable target version ${d.prev}.`,
+      runtimeOutcome: `Service deployment reverted from ${d.svc} to verified stable target version ${d.prev}.`,
+      permanentRemediation: `Apply permanent configuration fix (${d.config.proposedCorrection}) in ${d.config.file} (restoring ${d.config.faultyValue} -> ${d.config.intendedValue}) before re-deploying ${d.svc}.`
+    };
+  }
+  return {
+    option: "B",
+    actionType: "SAFE_MODE_THROTTLE",
+    toolName: "enable_safe_mode_throttle",
+    commandSummary: `enable_safe_mode_throttle(service="${serviceName}", deployed_version="${d.svc}")`,
+    activeVersionAfter: d.svc,
+    isRollback: false,
+    throttleState: `ACTIVE (adaptive admission rate-limiting and queue shedding enabled on ${d.svc})`,
+    actionHeadline: `Executed SAFE_MODE_THROTTLE while keeping deployed version ${d.svc} active.`,
+    runtimeOutcome: `Throttle state is ACTIVE on ${d.svc}; concurrency is bounded to shed overload without changing the active deployment version.`,
+    permanentRemediation: `Apply permanent configuration fix (${d.config.proposedCorrection}) in ${d.config.file} (restoring ${d.config.faultyValue} -> ${d.config.intendedValue}), verify health, and then lift SAFE_MODE_THROTTLE.`
+  };
+}
+
+// BUG 4 FIX: Fresh post-remediation telemetry collection & threshold verification
+function runPostRemediationVerification(d, strategy, verificationMode) {
+  const mode = verificationMode || "verified";
+  const initialErr = d.metrics.globalErrorRatePct;
+
+  if (mode === "unverified") {
+    const observedErr = strategy.actionType === "FULL_ROLLBACK" ? 0.1 : 0.5;
+    const observedSuccess = Number((100 - observedErr).toFixed(2));
+    return {
+      mode,
+      telemetryType: d.metrics.telemetrySourceType,
+      freshTelemetryCollected: true,
+      independentHealthVerified: false,
+      recoveryConfirmed: false,
+      allThresholdsPassed: false,
+      errorRateImproved: observedErr < initialErr,
+      metrics: {
+        errorRatePct: observedErr,
+        errorRateStr: observedErr.toFixed(1) + "%",
+        successRatePct: observedSuccess,
+        successRateStr: observedSuccess.toFixed(1) + "%",
+        latencyMs: null,
+        latencyStr: "UNAVAILABLE (health probe unreachable)",
+        serviceHealth: "UNAVAILABLE"
+      },
+      checks: {
+        errorRatePass: observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct,
+        successRatePass: observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct,
+        latencyPass: false,
+        serviceHealthPass: false
+      },
+      evidence: [
+        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate dropped from ${d.metrics.globalErrorRateStr} to ${observedErr.toFixed(1)}% (threshold <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess.toFixed(1)}% (threshold >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
+        `Independent service health & latency check: UNAVAILABLE (probe timed out; threshold <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms & ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
+        `Verification Verdict: UNCONFIRMED — reduced error rate alone does not confirm full recovery without independent health verification.`
+      ]
+    };
+  }
+
+  if (mode === "degraded") {
+    const observedErr = 0.8;
+    const observedSuccess = 99.2;
+    const observedLatency = 420;
+    return {
+      mode,
+      telemetryType: d.metrics.telemetrySourceType,
+      freshTelemetryCollected: true,
+      independentHealthVerified: true,
+      recoveryConfirmed: false,
+      allThresholdsPassed: false,
+      errorRateImproved: observedErr < initialErr,
+      metrics: {
+        errorRatePct: observedErr,
+        errorRateStr: observedErr.toFixed(1) + "%",
+        successRatePct: observedSuccess,
+        successRateStr: observedSuccess.toFixed(1) + "%",
+        latencyMs: observedLatency,
+        latencyStr: observedLatency + " ms",
+        serviceHealth: "DEGRADED"
+      },
+      checks: {
+        errorRatePass: observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct,
+        successRatePass: observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct,
+        latencyPass: observedLatency <= RECOVERY_THRESHOLDS.maxLatencyMs,
+        serviceHealthPass: false
+      },
+      evidence: [
+        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr.toFixed(1)}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), success rate ${observedSuccess.toFixed(1)}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
+        `Independent health & latency check: P95 latency ${observedLatency}ms (FAIL > ${RECOVERY_THRESHOLDS.maxLatencyMs}ms), service health DEGRADED (FAIL != ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
+        `Verification Verdict: NOT CONFIRMED — service remains in recovery due to threshold breaches.`
+      ]
+    };
+  }
+
+  const observedErr = strategy.actionType === "FULL_ROLLBACK" ? 0.1 : 0.5;
+  const observedSuccess = Number((100 - observedErr).toFixed(2));
+  const observedLatency = strategy.actionType === "FULL_ROLLBACK" ? 112 : 185;
+  const errorRatePass = observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct;
+  const successRatePass = observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct;
+  const latencyPass = observedLatency <= RECOVERY_THRESHOLDS.maxLatencyMs;
+  const serviceHealthPass = true;
+  const allPassed = errorRatePass && successRatePass && latencyPass && serviceHealthPass;
+
+  return {
+    mode: "verified",
+    telemetryType: d.metrics.telemetrySourceType,
+    freshTelemetryCollected: true,
+    independentHealthVerified: true,
+    recoveryConfirmed: allPassed,
+    allThresholdsPassed: allPassed,
+    errorRateImproved: observedErr < initialErr,
+    metrics: {
+      errorRatePct: observedErr,
+      errorRateStr: observedErr.toFixed(1) + "%",
+      successRatePct: observedSuccess,
+      successRateStr: observedSuccess.toFixed(1) + "%",
+      latencyMs: observedLatency,
+      latencyStr: observedLatency + " ms",
+      serviceHealth: "HEALTHY"
+    },
+    checks: {
+      errorRatePass,
+      successRatePass,
+      latencyPass,
+      serviceHealthPass
+    },
+    evidence: [
+      `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr.toFixed(1)}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess.toFixed(1)}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
+      `Independent health & latency check: P95 latency ${observedLatency}ms (PASS <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms), service health HEALTHY (PASS == ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
+      `Verification Verdict: CONFIRMED — all recovery thresholds verified.`
+    ]
+  };
+}
+
+// BUG 3 FIX: Explicit incident lifecycle states (MITIGATED | RECOVERING | RESOLVED)
+function determineIncidentStatus(strategy, verification) {
+  if (!verification || !verification.independentHealthVerified) {
+    return verification && verification.errorRateImproved ? "MITIGATED" : "RECOVERING";
+  }
+  if (!verification.allThresholdsPassed) {
+    return "RECOVERING";
+  }
+  if (strategy.actionType === "SAFE_MODE_THROTTLE") {
+    return "MITIGATED";
+  }
+  return "RESOLVED";
+}
+
+function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) {
+  const cohLines = d.metrics.cohorts.map(c =>
+    `- ${c.name}: ${c.errorRateStr} error rate (${c.failed.toLocaleString()} failed / ${c.total.toLocaleString()} total requests)`
+  ).join("
+");
+
+  const verificationBlock = verification.evidence.map(line => `- ${line}`).join("
+");
+
+  const strategyBlock = strategy.actionType === "FULL_ROLLBACK"
+    ? [
+        `- Selected Action: FULL_ROLLBACK (\`${strategy.commandSummary}\`)`,
+        `- Stable Target Version: ${strategy.activeVersionAfter}`,
+        `- Rollback Result: ${strategy.runtimeOutcome}`,
+        `- Permanent Configuration Remediation (Apply Separately): \`${d.config.proposedCorrection}\` in \`${d.config.file}\``
+      ].join("
+")
+    : [
+        `- Selected Action: SAFE_MODE_THROTTLE (\`${strategy.commandSummary}\`)`,
+        `- Active Service Version Retained: ${strategy.activeVersionAfter} (currently deployed version kept active; no version reversion performed)`,
+        `- Throttle State & Mitigation Outcome: ${strategy.throttleState}. ${strategy.runtimeOutcome}`,
+        `- Permanent Configuration Correction (Apply Separately): \`${d.config.proposedCorrection}\` in \`${d.config.file}\``
+      ].join("
+");
+
+  return [
+    `# P1 Incident Brief: ${d.svc} (${d.id})`,
+    ``,
+    `## (a) Ready-to-Send Executive & Team Update`,
+    `- Incident Status: ${incidentStatus}`,
+    `- Telemetry Provenance: ${d.metrics.telemetrySourceType} (${d.metrics.isSynthetic ? "Simulated/Synthetic benchmark telemetry — not live production stream" : "Live production telemetry"})`,
+    `- Remediation Strategy: ${strategy.actionType} — ${strategy.actionHeadline}`,
+    `- Impact Summary: Peak global error rate ${d.metrics.globalErrorRateStr} (${d.metrics.totalFailed.toLocaleString()} failed / ${d.metrics.totalRequests.toLocaleString()} total requests, ~${d.stuckPerMin} impacted users/min); post-action error rate ${verification.metrics.errorRateStr}.`,
+    `- Next Steps: ${strategy.permanentRemediation}`,
+    ``,
+    `## (b) Remediation Action & Post-Remediation Verification`,
+    strategyBlock,
+    `- Independent Health Verification Confirmed: ${verification.recoveryConfirmed ? "YES" : "NO"}`,
+    verificationBlock,
+    ``,
+    `## (c) Verified Impact & Cohort Metrics (${d.metrics.telemetrySourceType})`,
+    `- Total Requests: ${d.metrics.totalRequests.toLocaleString()} | Total Failed: ${d.metrics.totalFailed.toLocaleString()} | Global Error Rate: ${d.metrics.globalErrorRateStr}`,
+    `- Highest Error-Rate Cohort: ${d.metrics.highestErrorRateCohort.name} (${d.metrics.highestErrorRateCohort.errorRateStr} — ${d.metrics.highestErrorRateCohort.failed.toLocaleString()} / ${d.metrics.highestErrorRateCohort.total.toLocaleString()} reqs)`,
+    `- Highest Failure-Volume Cohort: ${d.metrics.highestFailureVolumeCohort.name} (${d.metrics.highestFailureVolumeCohort.failed.toLocaleString()} failed reqs — ${d.metrics.highestFailureVolumeCohort.errorRateStr})`,
+    cohLines,
+    ``,
+    `## (d) Incident Evidence & Permanent Configuration Remediation`,
+    `- Target File: \`${d.config.file}\` (Commit: \`${d.dep}\`, author: \`${d.author}\`)`,
+    `- Cleared Concurrent Deployment (No Fault): \`${d.noise}\``,
+    `- Original Configuration Diff (Evidence): \`${d.config.originalDiff}\` (faulty value: \`${d.config.faultyValue}\`, intended value: \`${d.config.intendedValue}\`)`,
+    `- Required Fix: \`${d.config.proposedCorrection}\``
+  ].join("
+");
+}
 
 function onScenarioChange() {
   const v = document.getElementById("scSel").value;
@@ -151,34 +556,42 @@ function onScenarioChange() {
 
 function buildScenario() {
   const v = document.getElementById("scSel").value;
-  if (v !== "custom") return JSON.parse(JSON.stringify(PRESETS[v]));
+  if (v !== "custom") {
+    const p = PRESETS[v];
+    const config = parseConfigChange(p.rawDiff, p.defaultFile);
+    const metrics = aggregateCohortMetrics(p.rawLogs, p.telemetrySourceType);
+    return {
+      id: p.id,
+      svc: p.svc,
+      prev: p.prev,
+      dep: p.dep,
+      author: p.author,
+      noise: p.noise,
+      config,
+      metrics
+    };
+  }
+
   const svc = document.getElementById("cSvc").value.trim() || "custom-service v1.1.0";
   const prev = document.getElementById("cPrev").value.trim() || "custom-service v1.0.9";
-  const diff = document.getElementById("cDiff").value.trim() || "max_workers: 2 -> 32";
+  const rawDiff = document.getElementById("cDiff").value.trim();
   const noise = document.getElementById("cNoise").value.trim() || "docs-static-site v1.0.2";
-  const lines = document.getElementById("cLogs").value.trim().split(/\r?\n/);
-  let total = 0, failedTotal = 0, cohorts = [];
-  lines.forEach(l => {
-    const parts = l.split("|").map(x => x.trim());
-    if (parts.length >= 3) {
-      const cnt = parseInt(parts[2], 10) || 0;
-      total += cnt;
-      if (!parts[1].startsWith("200")) {
-        failedTotal += cnt;
-        cohorts.push({ name: parts[0], failed: cnt, rate: "0%" });
-      }
-    }
-  });
-  if (total === 0) total = 50000;
-  if (cohorts.length === 0) { cohorts = [{ name: "Default_Client", failed: 1200, rate: "4.0%" }]; failedTotal = 1200; }
-  cohorts.forEach(c => { c.rate = ((c.failed / Math.max(total * 0.35, c.failed * 12)) * 100).toFixed(1) + "%"; });
-  cohorts.sort((a, b) => b.failed - a.failed);
-  const peakPct = ((failedTotal / total) * 100).toFixed(1) + "%";
-  const cleanName = svc.split(" ")[0].toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const rawLogs = document.getElementById("cLogs").value.trim();
+  const serviceSlug = svc.split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9_-]/g, "") || "service";
+  const cleanName = serviceSlug.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+  const config = parseConfigChange(rawDiff, `${serviceSlug}/config/runtime.yaml`);
+  const metrics = aggregateCohortMetrics(rawLogs, "SYNTHETIC");
+
   return {
-    id: "INC-2026-1212-" + cleanName, svc, prev, dep: "dep-2026-1212-custom", author: "oncall-engineer",
-    file: svc.split(" ")[0] + "/config/runtime.yaml", bad: diff, fix: "Revert: " + diff,
-    noise, baseErr: "0.1%", peakErr: peakPct, totalReq: total, cohorts
+    id: "INC-2026-1212-" + cleanName,
+    svc,
+    prev,
+    dep: "dep-2026-1212-custom",
+    author: "oncall-engineer",
+    noise,
+    config,
+    metrics
   };
 }
 
@@ -188,29 +601,32 @@ function resetAll() {
   document.getElementById("gate").style.display = "none";
   document.getElementById("briefCard").style.display = "none";
   document.getElementById("kErr").className = "kpi";
+  document.getElementById("lErr").textContent = "Service Error Rate";
   document.getElementById("vErr").textContent = "0.1%";
   document.getElementById("vFail").textContent = "0";
-  document.getElementById("vStuck").textContent = "0 / min";
-  document.getElementById("vCoh").textContent = "\u2014";
+  document.getElementById("vCohRate").textContent = "—";
+  document.getElementById("vCohVol").textContent = "—";
 }
 
 function startTriage() {
   resetAll();
   activeData = buildScenario();
   const d = activeData;
-  const totalFailed = d.cohorts.reduce((s, c) => s + c.failed, 0);
-  const stuckPerMin = Math.max(12, Math.round(totalFailed / 24));
-  d.totalFailed = totalFailed;
+  const m = d.metrics;
+  const stuckPerMin = Math.max(12, Math.round(m.totalFailed / 24));
   d.stuckPerMin = stuckPerMin;
+  document.getElementById("telBadge").textContent = `${m.telemetrySourceType} TELEMETRY`;
   document.getElementById("runBtn").disabled = true;
+
   const tr = document.getElementById("trace");
   tr.innerHTML = "";
   const steps = [
-    ["STAGE 1 \u00b7 Pre-Flight", `check_log_source_health(${d.svc.split(" ")[0]}): Primary log server ONLINE (118ms latency); fallback archive ONLINE.`],
-    ["STAGE 2 \u00b7 Telemetry", `get_service_logs & get_recent_deployments: Analyzed ${d.totalReq.toLocaleString()} requests and cross-service release history.`],
-    ["STAGE 3 \u00b7 Noise Filter", `Cleared concurrent deploy ${d.noise} (zero error correlation). Isolated culprit ${d.bad} in ${d.file} (${d.dep}).`],
-    ["STAGE 4 \u00b7 Cohort Math", `~${totalFailed.toLocaleString()} failed requests (20m) | Peak ${stuckPerMin} impacted users/min | Top cohort: ${d.cohorts[0].name} (${d.cohorts[0].rate}).`]
+    ["STAGE 1 · Pre-Flight", `check_log_source_health(${d.svc.split(/\s+/)[0]}): Primary telemetry source ONLINE (118ms latency); mode=${m.telemetrySourceType}.`],
+    ["STAGE 2 · Telemetry", `get_service_logs & get_recent_deployments: Parsed ${m.totalRequests.toLocaleString()} total requests across ${m.cohorts.length} cohorts.`],
+    ["STAGE 3 · Config & Noise", `Cleared concurrent deploy ${d.noise}. Isolated diff <code>${d.config.originalDiff}</code> in <code>${d.config.file}</code> &rarr; proposed fix: <code>${d.config.proposedCorrection}</code>.`],
+    ["STAGE 4 · Cohort Math", `Total failed: ${m.totalFailed.toLocaleString()} / ${m.totalRequests.toLocaleString()} (${m.globalErrorRateStr}) | Highest rate: ${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr}) | Highest volume: ${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()} fails).`]
   ];
+
   steps.forEach((st, idx) => {
     setTimeout(() => {
       const div = document.createElement("div");
@@ -219,41 +635,52 @@ function startTriage() {
       tr.appendChild(div);
       if (idx === 3) {
         document.getElementById("kErr").className = "kpi warn";
-        document.getElementById("vErr").textContent = d.peakErr;
-        document.getElementById("vFail").textContent = "~" + totalFailed.toLocaleString();
-        document.getElementById("vStuck").textContent = stuckPerMin + " / min";
-        document.getElementById("vCoh").textContent = `${d.cohorts[0].name} (${d.cohorts[0].rate})`;
-        document.getElementById("gateDesc").innerHTML = `Isolated <code>${d.bad}</code> in <code>${d.file}</code>. Concurrent <code>${d.noise}</code> cleared. Approve remediation for <strong>${d.svc}</strong>:`;
+        document.getElementById("vErr").textContent = m.globalErrorRateStr;
+        document.getElementById("vFail").textContent = m.totalFailed.toLocaleString();
+        document.getElementById("vCohRate").textContent = `${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr})`;
+        document.getElementById("vCohVol").textContent = `${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()})`;
+        document.getElementById("gateDesc").innerHTML = `Isolated <code>${d.config.originalDiff}</code> in <code>${d.config.file}</code> (proposed permanent fix: <code>${d.config.proposedCorrection}</code>). Concurrent <code>${d.noise}</code> cleared. Choose remediation for <strong>${d.svc}</strong>:`;
         document.getElementById("gate").style.display = "block";
       }
-    }, (idx + 1) * 350);
+    }, (idx + 1) * 300);
   });
 }
 
 function approve(opt) {
   const d = activeData;
+  if (!d) return;
   document.getElementById("gate").style.display = "none";
   const tr = document.getElementById("trace");
-  const act = opt === "A" ? `execute_full_rollback -> ${d.prev}` : `enable_safe_mode_throttle -> ${d.svc}`;
-  const post = opt === "A" ? d.baseErr : "0.5%";
+  const verifyMode = document.getElementById("verifySel").value;
+
+  const strategy = buildRemediationStrategy(opt, d);
   const s5 = document.createElement("div");
   s5.className = "step";
-  s5.innerHTML = `<span class="bdg">STAGE 5 \u00b7 Approved</span><div>Human operator approved <strong>Option ${opt}</strong>: executed shielded tool <code>${act}</code>.</div>`;
+  s5.innerHTML = `<span class="bdg">STAGE 5 · ${strategy.actionType}</span><div>Human approved <strong>Option ${opt}</strong>: <code>${strategy.commandSummary}</code>. ${strategy.runtimeOutcome}</div>`;
   tr.appendChild(s5);
+
   setTimeout(() => {
+    const verification = runPostRemediationVerification(d, strategy, verifyMode);
+    const incidentStatus = determineIncidentStatus(strategy, verification);
     const fname = `incident_reports/${d.id.toLowerCase()}.md`;
+
     const s6 = document.createElement("div");
     s6.className = "step";
-    s6.innerHTML = `<span class="bdg">STAGE 6 \u00b7 Brief Saved</span><div>Error rate restored from ${d.peakErr} to ${post}. Published <code>${fname}</code>.</div>`;
+    const badgeClass = incidentStatus === "RESOLVED" ? "bdg" : "bdg amb";
+    s6.innerHTML = `<span class="${badgeClass}">STAGE 6 · ${incidentStatus}</span><div>Post-remediation check: error rate ${verification.metrics.errorRateStr}, success ${verification.metrics.successRateStr}, latency ${verification.metrics.latencyStr}, health ${verification.metrics.serviceHealth}. Published <code>${fname}</code>.</div>`;
     tr.appendChild(s6);
-    document.getElementById("kErr").className = "kpi ok";
-    document.getElementById("vErr").textContent = post;
+
+    const kErr = document.getElementById("kErr");
+    kErr.className = incidentStatus === "RESOLVED" ? "kpi ok" : "kpi mid";
+    document.getElementById("lErr").textContent = `Post-Action Rate (${incidentStatus})`;
+    document.getElementById("vErr").textContent = verification.metrics.errorRateStr;
+
     document.getElementById("briefCard").style.display = "block";
-    document.getElementById("briefTitle").textContent = `Published Dual-Action Brief (${fname})`;
-    const cohLines = d.cohorts.map(c => `- ${c.name}: ${c.rate} error rate (${c.failed.toLocaleString()} failed reqs)`).join("\n");
-    lastMd = `# P1 Incident Brief: ${d.svc} Recovery (${d.id})\n\n(a) Ready-to-Send 3-Line Team Update\n- Status: Resolved via Option ${opt} (${act}).\n- Impact: Error rate peaked at ${d.peakErr} (~${d.totalFailed.toLocaleString()} failed requests, ${d.stuckPerMin} impacted users/min); restored to ${post} in <60s.\n- Next Steps: Apply config fix (${d.fix}) in ${d.file} before re-deploying.\n\n(b) Verified Impact & Cohort Metrics\n${cohLines}\n\n(c) Exact File, Commit, and Config Fix for Developers\n- File: ${d.file} (Commit: ${d.dep}, author: ${d.author})\n- Faulty Config: ${d.bad}\n- Required Fix: ${d.fix}`;
+    document.getElementById("briefTitle").textContent = `Published Dual-Action Brief (${fname}) — Status: ${incidentStatus}`;
+
+    lastMd = buildIncidentMarkdownReport(d, strategy, verification, incidentStatus);
     document.getElementById("briefPre").textContent = lastMd;
-  }, 350);
+  }, 300);
 }
 
 function downloadBrief() {
