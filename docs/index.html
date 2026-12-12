@@ -1007,8 +1007,8 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, 
     ? uniqueFailedThresholds.join("; ")
     : "None";
 
-  const historySource = Array.isArray(attemptHistory) && attemptHistory.length > 0
-    ? attemptHistory
+  const historySource = (Array.isArray(attemptHistory) && attemptHistory.length > 0)
+    ? attemptHistory.slice().sort((a, b) => (a.attemptNumber || 0) - (b.attemptNumber || 0))
     : [{
         attemptNumber: strategy.attemptNumber || 1,
         option: strategy.option,
@@ -1021,8 +1021,10 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, 
 
   const historyLines = historySource.map(h => {
     const outcome = h.executionOutcomeLabel || (h.executionSucceeded === false ? "FAILED" : "SUCCESS");
-    const reasonPart = outcome === "FAILED" && h.failureReason ? ` — Reason: ${h.failureReason}` : ` — ${h.runtimeOutcome}`;
-    return `- Attempt #${h.attemptNumber}: ${h.actionType} (Option ${h.option}, \`${h.commandSummary}\`) -> ${outcome}${reasonPart}`;
+    const reasonSuffix = (outcome === "FAILED" && h.failureReason)
+      ? ` — Failure reason: ${h.failureReason}`
+      : ` — ${h.runtimeOutcome}`;
+    return `- Attempt #${h.attemptNumber}: action=${h.actionType} (Option ${h.option}, \`${h.commandSummary}\`), execution_status=${outcome}${reasonSuffix}`;
   }).join("\n");
 
   const cohLines = m.cohorts.length > 0
@@ -1049,8 +1051,7 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, 
 
   const actionDetails = strategy.executionSucceeded === false
     ? [
-        `- Active remediation option: Option ${strategy.option} (${strategy.actionType}, \`${strategy.commandSummary}\`)`,
-        `- Remediation failure reason: ${strategy.failureReason}`,
+        `- Latest attempted action: Option ${strategy.option} (${strategy.actionType}, \`${strategy.commandSummary}\`)`,
         `- Active service version: ${strategy.activeVersionAfter}`
       ].join("\n")
     : strategy.actionType === "FULL_ROLLBACK"
@@ -1076,6 +1077,10 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, 
     ? `${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()} failed reqs — ${m.highestFailureVolumeCohort.errorRateStr})`
     : "N/A";
 
+  const probeObservation = (v.evidence && v.evidence.length > 0 && strategy.executionSucceeded !== false)
+    ? `- Health check observation: ${v.evidence[0]}`
+    : null;
+
   return [
     `# P1 Incident Brief: ${d.svc} (${d.id})`,
     ``,
@@ -1089,7 +1094,7 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, 
     actionDetails,
     historyLines,
     `- Failed health thresholds: ${failedThresholdsText}`,
-    `- Health check observation: ${v.evidence[0]}`,
+    ...(probeObservation ? [probeObservation] : []),
     ``,
     `## (c) Pre-Action vs. Post-Action Telemetry`,
     `### Pre-Action Incident Telemetry`,
@@ -1310,8 +1315,10 @@ function approve(opt, isRetry = false) {
   const verifyMode = document.getElementById("verifySel").value;
 
   const strategy = buildRemediationStrategy(opt, d, d.remediationAttempts);
-  d.attemptHistory = d.attemptHistory || [];
-  d.attemptHistory.push({
+  if (!Array.isArray(d.attemptHistory)) {
+    d.attemptHistory = [];
+  }
+  d.attemptHistory = d.attemptHistory.concat([{
     attemptNumber: strategy.attemptNumber,
     option: strategy.option,
     actionType: strategy.actionType,
@@ -1319,7 +1326,7 @@ function approve(opt, isRetry = false) {
     executionOutcomeLabel: strategy.executionOutcomeLabel || (strategy.executionSucceeded ? "SUCCESS" : "FAILED"),
     failureReason: strategy.failureReason || null,
     runtimeOutcome: strategy.runtimeOutcome
-  });
+  }]);
   const s5 = document.createElement("div");
   s5.className = "step";
   const prefixLabel = isRetry ? "RETRY" : strategy.actionType;
