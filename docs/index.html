@@ -71,7 +71,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:a
         <div><label style="font-size:12px;font-weight:600">Suspected Config Change (key: old -&gt; new)</label><input id="cDiff" type="text" style="width:100%" value="connection_pool_size: 200 -> 5 in inventory/config.yaml"></div>
         <div><label style="font-size:12px;font-weight:600">Concurrent Innocent Deploy (Noise Filter Test)</label><input id="cNoise" type="text" style="width:100%" value="email-template-service v1.1.0"></div>
       </div>
-      <label style="font-size:12px;font-weight:600">Raw Telemetry Stream (format: cohort | status | count)</label>
+      <label style="font-size:12px;font-weight:600">Raw Telemetry Stream (newline or same-line records: cohort | status | count)</label>
       <textarea id="cLogs" rows="5">Mobile_App_v4.2 | 503_TIMEOUT | 1840
 Mobile_App_v4.2 | 200_OK | 38160
 Mobile_Web | 503_TIMEOUT | 920
@@ -267,52 +267,175 @@ function parseConfigChange(rawInput, fallbackFile) {
   };
 }
 
-// BUG 5 FIX: Independent per-cohort aggregation, validated denominators, and dual ranking
+// Multi-record raw telemetry parser supporting newline-separated and same-line records
+function parseTelemetryRecords(rawLogText) {
+  const text = (rawLogText || "").trim();
+  const records = [];
+  const malformed = [];
+  if (!text) return { records, malformed };
+
+  // Split first on newlines and semicolons
+  const roughSegments = text.split(/[\r\n;]+/).map(s => s.trim()).filter(Boolean);
+  const normalizedSegments = [];
+
+  for (const seg of roughSegments) {
+    // Handle multiple records packed onto the same line separated by whitespace after a numeric count
+    // e.g. "iOS_App_v6.1 | 504_TIMEOUT | 3200 iOS_App_v6.1 | 502_BAD_GATEWAY | 1250"
+    // or   "iOS_App_v6.1, 504_TIMEOUT, 3200 Android_App_v6.1, 504_TIMEOUT, 5700"
+    // or   "iOS_App_v6.1 504_TIMEOUT 3200 Android_App_v6.1 504_TIMEOUT 5700"
+    const expanded = seg.replace(
+      /(\b\d[\d,]*)\s+(?=[A-Za-z_][A-Za-z0-9_.-]*\s*(?:\||,|\t|\s+[A-Za-z0-9_.-]+\s+\d))/g,
+      "$1\n"
+    );
+    for (const sub of expanded.split(/\r?\n/)) {
+      const trimmed = sub.trim();
+      if (trimmed) normalizedSegments.push(trimmed);
+    }
+  }
+
+  for (const segment of normalizedSegments) {
+    if (segment.includes("|")) {
+      const cells = segment.split("|").map(s => s.trim()).filter((_, idx, arr) => {
+        // Drop leading/trailing empty cells from "| a | b | c |"
+        if (idx === 0 && arr[0] === "") return false;
+        if (idx === arr.length - 1 && arr[arr.length - 1] === "") return false;
+        return true;
+      });
+      // Support chained pipe triples on a single line (e.g. a | b | 10 | c | d | 20)
+      if (cells.length >= 6 && cells.length % 3 === 0) {
+        for (let i = 0; i < cells.length; i += 3) {
+          records.push({ raw: cells.slice(i, i + 3).join(" | "), cohort: cells[i], status: cells[i + 1], countRaw: cells[i + 2] });
+        }
+      } else if (cells.length === 3) {
+        records.push({ raw: segment, cohort: cells[0], status: cells[1], countRaw: cells[2] });
+      } else {
+        malformed.push(segment);
+      }
+      continue;
+    }
+
+    if (segment.includes(",")) {
+      // Protect thousands-formatted numbers like "30,700" before splitting CSV fields
+      const protectedSeg = segment.replace(/(\d),(\d{3})(?!\d)/g, "$1$2");
+      const cells = protectedSeg.split(",").map(s => s.trim());
+      if (cells.length >= 6 && cells.length % 3 === 0) {
+        for (let i = 0; i < cells.length; i += 3) {
+          records.push({ raw: cells.slice(i, i + 3).join(", "), cohort: cells[i], status: cells[i + 1], countRaw: cells[i + 2] });
+        }
+      } else if (cells.length === 3) {
+        records.push({ raw: segment, cohort: cells[0], status: cells[1], countRaw: cells[2] });
+      } else {
+        malformed.push(segment);
+      }
+      continue;
+    }
+
+    // Whitespace / tab separated tokens
+    const tokens = segment.split(/\s+/).filter(Boolean);
+    if (tokens.length >= 6 && tokens.length % 3 === 0) {
+      for (let i = 0; i < tokens.length; i += 3) {
+        records.push({ raw: tokens.slice(i, i + 3).join(" "), cohort: tokens[i], status: tokens[i + 1], countRaw: tokens[i + 2] });
+      }
+    } else if (tokens.length === 3) {
+      records.push({ raw: segment, cohort: tokens[0], status: tokens[1], countRaw: tokens[2] });
+    } else {
+      malformed.push(segment);
+    }
+  }
+
+  return { records, malformed };
+}
+
+function classifyStatusToken(statusToken) {
+  const upper = (statusToken || "").trim().toUpperCase();
+  if (!upper) return "UNKNOWN";
+  if (/^2\d\d(?:$|[^0-9])/.test(upper) || upper === "2XX" || upper === "OK" || upper === "SUCCESS" || upper === "SUCCEEDED" || upper === "PASS" || upper === "HEALTHY") {
+    return "SUCCESS";
+  }
+  return "FAILURE";
+}
+
+function parseStrictNonNegativeInt(countRaw) {
+  const cleaned = String(countRaw || "").trim().replace(/,(?=\d{3}(?:,|$))/g, "");
+  if (!/^\d+$/.test(cleaned)) return null;
+  const val = Number(cleaned);
+  return Number.isSafeInteger(val) && val >= 0 ? val : null;
+}
+
+// BUG 5 & MULTI-COHORT FIX: Independent per-cohort & per-status aggregation, validated denominators, and dual ranking
 function aggregateCohortMetrics(rawLogText, telemetrySourceType) {
   const sourceType = telemetrySourceType === "LIVE" ? "LIVE" : "SYNTHETIC";
-  const lines = (rawLogText || "").trim().split(/\r?\n/).filter(l => l.trim().length > 0);
+  const { records, malformed } = parseTelemetryRecords(rawLogText);
   const cohortMap = new Map();
+  let validRecordCount = 0;
+  let invalidRecordCount = malformed.length;
 
-  for (const line of lines) {
-    const parts = line.includes("|")
-      ? line.split("|").map(s => s.trim())
-      : line.split(",").map(s => s.trim());
-    if (parts.length < 3) continue;
+  for (const rec of records) {
+    const cohortName = (rec.cohort || "").trim();
+    const statusToken = (rec.status || "").trim().toUpperCase();
+    const count = parseStrictNonNegativeInt(rec.countRaw);
 
-    const cohortName = parts[0];
-    const statusToken = parts[1].toUpperCase();
-    const count = parseInt(parts[2], 10);
-    if (!cohortName || Number.isNaN(count) || count < 0) continue;
-
-    if (!cohortMap.has(cohortName)) {
-      cohortMap.set(cohortName, { name: cohortName, succeeded: 0, failed: 0, total: 0, errorRatePct: 0, errorRateStr: "0.0%" });
+    if (!cohortName || !statusToken || count === null) {
+      invalidRecordCount += 1;
+      continue;
     }
+
+    validRecordCount += 1;
+    if (!cohortMap.has(cohortName)) {
+      cohortMap.set(cohortName, {
+        name: cohortName,
+        succeeded: 0,
+        failed: 0,
+        total: 0,
+        statusCounts: {},
+        errorRatePct: 0,
+        errorRateStr: "0%"
+      });
+    }
+
     const entry = cohortMap.get(cohortName);
-    const isSuccess = /^2\d\d/.test(statusToken) || statusToken === "OK" || statusToken === "SUCCESS";
-    if (isSuccess) {
+    entry.statusCounts[statusToken] = (entry.statusCounts[statusToken] || 0) + count;
+
+    if (classifyStatusToken(statusToken) === "SUCCESS") {
       entry.succeeded += count;
     } else {
       entry.failed += count;
     }
   }
 
-  if (cohortMap.size === 0) {
-    cohortMap.set("Default_Client", { name: "Default_Client", succeeded: 9500, failed: 500, total: 10000, errorRatePct: 5.0, errorRateStr: "5.0%" });
-  }
-
   const cohorts = Array.from(cohortMap.values()).map(c => {
     c.total = c.succeeded + c.failed;
     const rawPct = c.total > 0 ? (c.failed / c.total) * 100 : 0;
     c.errorRatePct = Math.min(100, Math.max(0, Number(rawPct.toFixed(2))));
-    c.errorRateStr = c.errorRatePct.toFixed(1) + "%";
+    c.errorRateStr = c.errorRatePct + "%";
     return c;
   });
 
-  const totalRequests = cohorts.reduce((acc, c) => acc + c.total, 0);
-  const totalFailed = cohorts.reduce((acc, c) => acc + c.failed, 0);
-  const totalSucceeded = cohorts.reduce((acc, c) => acc + c.succeeded, 0);
+  // Independent global totals across all cohorts
+  let totalRequests = 0;
+  let totalFailed = 0;
+  let totalSucceeded = 0;
+  for (const c of cohorts) {
+    totalRequests += c.total;
+    totalFailed += c.failed;
+    totalSucceeded += c.succeeded;
+  }
+
+  // Reconcile per-cohort totals against global totals
+  const cohortTotalSum = cohorts.reduce((acc, c) => acc + c.total, 0);
+  const cohortFailedSum = cohorts.reduce((acc, c) => acc + c.failed, 0);
+  const cohortSucceededSum = cohorts.reduce((acc, c) => acc + c.succeeded, 0);
+  const reconciled = (
+    cohortTotalSum === totalRequests &&
+    cohortFailedSum === totalFailed &&
+    cohortSucceededSum === totalSucceeded &&
+    totalRequests === (totalFailed + totalSucceeded)
+  );
+
   const globalErrorRatePct = totalRequests > 0 ? Number(((totalFailed / totalRequests) * 100).toFixed(2)) : 0;
-  const globalErrorRateStr = globalErrorRatePct.toFixed(1) + "%";
+  const globalSuccessRatePct = totalRequests > 0 ? Number(((totalSucceeded / totalRequests) * 100).toFixed(2)) : 0;
+  const globalErrorRateStr = globalErrorRatePct + "%";
+  const globalSuccessRateStr = globalSuccessRatePct + "%";
 
   const byErrorRate = [...cohorts].sort((a, b) => b.errorRatePct - a.errorRatePct || b.failed - a.failed);
   const byFailureVolume = [...cohorts].sort((a, b) => b.failed - a.failed || b.errorRatePct - a.errorRatePct);
@@ -320,14 +443,20 @@ function aggregateCohortMetrics(rawLogText, telemetrySourceType) {
   return {
     telemetrySourceType: sourceType,
     isSynthetic: sourceType !== "LIVE",
+    isEmpty: cohorts.length === 0,
+    validRecordCount,
+    invalidRecordCount,
+    reconciled,
     cohorts: byFailureVolume,
     totalRequests,
     totalSucceeded,
     totalFailed,
     globalErrorRatePct,
+    globalSuccessRatePct,
     globalErrorRateStr,
-    highestErrorRateCohort: byErrorRate[0],
-    highestFailureVolumeCohort: byFailureVolume[0]
+    globalSuccessRateStr,
+    highestErrorRateCohort: byErrorRate[0] || null,
+    highestFailureVolumeCohort: byFailureVolume[0] || null
   };
 }
 
@@ -379,9 +508,9 @@ function runPostRemediationVerification(d, strategy, verificationMode) {
       errorRateImproved: observedErr < initialErr,
       metrics: {
         errorRatePct: observedErr,
-        errorRateStr: observedErr.toFixed(1) + "%",
+        errorRateStr: observedErr + "%",
         successRatePct: observedSuccess,
-        successRateStr: observedSuccess.toFixed(1) + "%",
+        successRateStr: observedSuccess + "%",
         latencyMs: null,
         latencyStr: "UNAVAILABLE (health probe unreachable)",
         serviceHealth: "UNAVAILABLE"
@@ -393,7 +522,7 @@ function runPostRemediationVerification(d, strategy, verificationMode) {
         serviceHealthPass: false
       },
       evidence: [
-        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate dropped from ${d.metrics.globalErrorRateStr} to ${observedErr.toFixed(1)}% (threshold <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess.toFixed(1)}% (threshold >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
+        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate dropped from ${d.metrics.globalErrorRateStr} to ${observedErr}% (threshold <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess}% (threshold >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
         `Independent service health & latency check: UNAVAILABLE (probe timed out; threshold <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms & ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
         `Verification Verdict: UNCONFIRMED — reduced error rate alone does not confirm full recovery without independent health verification.`
       ]
@@ -414,9 +543,9 @@ function runPostRemediationVerification(d, strategy, verificationMode) {
       errorRateImproved: observedErr < initialErr,
       metrics: {
         errorRatePct: observedErr,
-        errorRateStr: observedErr.toFixed(1) + "%",
+        errorRateStr: observedErr + "%",
         successRatePct: observedSuccess,
-        successRateStr: observedSuccess.toFixed(1) + "%",
+        successRateStr: observedSuccess + "%",
         latencyMs: observedLatency,
         latencyStr: observedLatency + " ms",
         serviceHealth: "DEGRADED"
@@ -428,7 +557,7 @@ function runPostRemediationVerification(d, strategy, verificationMode) {
         serviceHealthPass: false
       },
       evidence: [
-        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr.toFixed(1)}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), success rate ${observedSuccess.toFixed(1)}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
+        `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), success rate ${observedSuccess}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
         `Independent health & latency check: P95 latency ${observedLatency}ms (FAIL > ${RECOVERY_THRESHOLDS.maxLatencyMs}ms), service health DEGRADED (FAIL != ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
         `Verification Verdict: NOT CONFIRMED — service remains in recovery due to threshold breaches.`
       ]
@@ -454,9 +583,9 @@ function runPostRemediationVerification(d, strategy, verificationMode) {
     errorRateImproved: observedErr < initialErr,
     metrics: {
       errorRatePct: observedErr,
-      errorRateStr: observedErr.toFixed(1) + "%",
+      errorRateStr: observedErr + "%",
       successRatePct: observedSuccess,
-      successRateStr: observedSuccess.toFixed(1) + "%",
+      successRateStr: observedSuccess + "%",
       latencyMs: observedLatency,
       latencyStr: observedLatency + " ms",
       serviceHealth: "HEALTHY"
@@ -468,7 +597,7 @@ function runPostRemediationVerification(d, strategy, verificationMode) {
       serviceHealthPass
     },
     evidence: [
-      `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr.toFixed(1)}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess.toFixed(1)}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
+      `Fresh telemetry (${d.metrics.telemetrySourceType}): error rate ${observedErr}% (PASS <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%), request success rate ${observedSuccess}% (PASS >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%).`,
       `Independent health & latency check: P95 latency ${observedLatency}ms (PASS <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms), service health HEALTHY (PASS == ${RECOVERY_THRESHOLDS.requiredServiceHealth}).`,
       `Verification Verdict: CONFIRMED — all recovery thresholds verified.`
     ]
@@ -490,9 +619,12 @@ function determineIncidentStatus(strategy, verification) {
 }
 
 function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) {
-  const cohLines = d.metrics.cohorts.map(c =>
-    `- ${c.name}: ${c.errorRateStr} error rate (${c.failed.toLocaleString()} failed / ${c.total.toLocaleString()} total requests)`
-  ).join("\n");
+  const m = d.metrics;
+  const cohLines = m.cohorts.length > 0
+    ? m.cohorts.map(c =>
+        `- ${c.name}: ${c.errorRateStr} error rate (${c.failed.toLocaleString()} failed, ${c.succeeded.toLocaleString()} successful, ${c.total.toLocaleString()} total requests)`
+      ).join("\n")
+    : "- No valid telemetry records parsed (empty or malformed stream).";
 
   const verificationBlock = verification.evidence.map(line => `- ${line}`).join("\n");
 
@@ -510,14 +642,21 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) 
         `- Permanent Configuration Correction (Apply Separately): \`${d.config.proposedCorrection}\` in \`${d.config.file}\``
       ].join("\n");
 
+  const highRateText = m.highestErrorRateCohort
+    ? `${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr} — ${m.highestErrorRateCohort.failed.toLocaleString()} / ${m.highestErrorRateCohort.total.toLocaleString()} reqs)`
+    : "N/A (no telemetry)";
+  const highVolText = m.highestFailureVolumeCohort
+    ? `${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()} failed reqs — ${m.highestFailureVolumeCohort.errorRateStr})`
+    : "N/A (no telemetry)";
+
   return [
     `# P1 Incident Brief: ${d.svc} (${d.id})`,
     ``,
     `## (a) Ready-to-Send Executive & Team Update`,
     `- Incident Status: ${incidentStatus}`,
-    `- Telemetry Provenance: ${d.metrics.telemetrySourceType} (${d.metrics.isSynthetic ? "Simulated/Synthetic benchmark telemetry — not live production stream" : "Live production telemetry"})`,
+    `- Telemetry Provenance: ${m.telemetrySourceType} (${m.isSynthetic ? "Simulated/Synthetic benchmark telemetry — not live production stream" : "Live production telemetry"})`,
     `- Remediation Strategy: ${strategy.actionType} — ${strategy.actionHeadline}`,
-    `- Impact Summary: Peak global error rate ${d.metrics.globalErrorRateStr} (${d.metrics.totalFailed.toLocaleString()} failed / ${d.metrics.totalRequests.toLocaleString()} total requests, ~${d.stuckPerMin} impacted users/min); post-action error rate ${verification.metrics.errorRateStr}.`,
+    `- Impact Summary: Peak global error rate ${m.globalErrorRateStr} (success rate ${m.globalSuccessRateStr}; ${m.totalFailed.toLocaleString()} failed / ${m.totalRequests.toLocaleString()} total requests, ~${d.stuckPerMin} impacted users/min); post-action error rate ${verification.metrics.errorRateStr}.`,
     `- Next Steps: ${strategy.permanentRemediation}`,
     ``,
     `## (b) Remediation Action & Post-Remediation Verification`,
@@ -525,10 +664,10 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) 
     `- Independent Health Verification Confirmed: ${verification.recoveryConfirmed ? "YES" : "NO"}`,
     verificationBlock,
     ``,
-    `## (c) Verified Impact & Cohort Metrics (${d.metrics.telemetrySourceType})`,
-    `- Total Requests: ${d.metrics.totalRequests.toLocaleString()} | Total Failed: ${d.metrics.totalFailed.toLocaleString()} | Global Error Rate: ${d.metrics.globalErrorRateStr}`,
-    `- Highest Error-Rate Cohort: ${d.metrics.highestErrorRateCohort.name} (${d.metrics.highestErrorRateCohort.errorRateStr} — ${d.metrics.highestErrorRateCohort.failed.toLocaleString()} / ${d.metrics.highestErrorRateCohort.total.toLocaleString()} reqs)`,
-    `- Highest Failure-Volume Cohort: ${d.metrics.highestFailureVolumeCohort.name} (${d.metrics.highestFailureVolumeCohort.failed.toLocaleString()} failed reqs — ${d.metrics.highestFailureVolumeCohort.errorRateStr})`,
+    `## (c) Verified Impact & Cohort Metrics (${m.telemetrySourceType})`,
+    `- Total Requests: ${m.totalRequests.toLocaleString()} | Failed Requests: ${m.totalFailed.toLocaleString()} | Successful Requests: ${m.totalSucceeded.toLocaleString()} | Global Error Rate: ${m.globalErrorRateStr} | Global Success Rate: ${m.globalSuccessRateStr} (Reconciled: ${m.reconciled ? "YES" : "NO"})`,
+    `- Highest Error-Rate Cohort: ${highRateText}`,
+    `- Highest Failure-Volume Cohort: ${highVolText}`,
     cohLines,
     ``,
     `## (d) Incident Evidence & Permanent Configuration Remediation`,
@@ -604,18 +743,25 @@ function startTriage() {
   activeData = buildScenario();
   const d = activeData;
   const m = d.metrics;
-  const stuckPerMin = Math.max(12, Math.round(m.totalFailed / 24));
+  const stuckPerMin = m.totalFailed > 0 ? Math.max(12, Math.round(m.totalFailed / 24)) : 0;
   d.stuckPerMin = stuckPerMin;
   document.getElementById("telBadge").textContent = `${m.telemetrySourceType} TELEMETRY`;
   document.getElementById("runBtn").disabled = true;
+
+  const highRateLabel = m.highestErrorRateCohort
+    ? `${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr})`
+    : "None (0 cohorts)";
+  const highVolLabel = m.highestFailureVolumeCohort
+    ? `${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()} fails)`
+    : "None (0 cohorts)";
 
   const tr = document.getElementById("trace");
   tr.innerHTML = "";
   const steps = [
     ["STAGE 1 \u00b7 Pre-Flight", `check_log_source_health(${d.svc.split(/\s+/)[0]}): Primary telemetry source ONLINE (118ms latency); mode=${m.telemetrySourceType}.`],
-    ["STAGE 2 \u00b7 Telemetry", `get_service_logs & get_recent_deployments: Parsed ${m.totalRequests.toLocaleString()} total requests across ${m.cohorts.length} cohorts.`],
+    ["STAGE 2 \u00b7 Telemetry", `get_service_logs & get_recent_deployments: Parsed ${m.totalRequests.toLocaleString()} total requests across ${m.cohorts.length} cohorts (${m.validRecordCount} valid records${m.invalidRecordCount > 0 ? `, ${m.invalidRecordCount} malformed skipped` : ""}).`],
     ["STAGE 3 \u00b7 Config & Noise", `Cleared concurrent deploy ${d.noise}. Isolated diff <code>${d.config.originalDiff}</code> in <code>${d.config.file}</code> &rarr; proposed fix: <code>${d.config.proposedCorrection}</code>.`],
-    ["STAGE 4 \u00b7 Cohort Math", `Total failed: ${m.totalFailed.toLocaleString()} / ${m.totalRequests.toLocaleString()} (${m.globalErrorRateStr}) | Highest rate: ${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr}) | Highest volume: ${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()} fails).`]
+    ["STAGE 4 \u00b7 Cohort Math", `Total failed: ${m.totalFailed.toLocaleString()} / ${m.totalRequests.toLocaleString()} (${m.globalErrorRateStr}) | Highest rate: ${highRateLabel} | Highest volume: ${highVolLabel}.`]
   ];
 
   steps.forEach((st, idx) => {
@@ -625,11 +771,11 @@ function startTriage() {
       div.innerHTML = `<span class="bdg">${st[0]}</span><div>${st[1]}</div>`;
       tr.appendChild(div);
       if (idx === 3) {
-        document.getElementById("kErr").className = "kpi warn";
+        document.getElementById("kErr").className = m.totalFailed > 0 ? "kpi warn" : "kpi ok";
         document.getElementById("vErr").textContent = m.globalErrorRateStr;
         document.getElementById("vFail").textContent = m.totalFailed.toLocaleString();
-        document.getElementById("vCohRate").textContent = `${m.highestErrorRateCohort.name} (${m.highestErrorRateCohort.errorRateStr})`;
-        document.getElementById("vCohVol").textContent = `${m.highestFailureVolumeCohort.name} (${m.highestFailureVolumeCohort.failed.toLocaleString()})`;
+        document.getElementById("vCohRate").textContent = highRateLabel;
+        document.getElementById("vCohVol").textContent = highVolLabel;
         document.getElementById("gateDesc").innerHTML = `Isolated <code>${d.config.originalDiff}</code> in <code>${d.config.file}</code> (proposed permanent fix: <code>${d.config.proposedCorrection}</code>). Concurrent <code>${d.noise}</code> cleared. Choose remediation for <strong>${d.svc}</strong>:`;
         document.getElementById("gate").style.display = "block";
       }
