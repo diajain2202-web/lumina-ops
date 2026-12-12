@@ -32,6 +32,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:a
 .custom-box{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--bdr)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
 .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#e2e8f0;color:#1e293b;margin-left:6px}
+.preview-bar{margin-top:6px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -71,13 +72,17 @@ pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:a
         <div><label style="font-size:12px;font-weight:600">Suspected Config Change (key: old -&gt; new)</label><input id="cDiff" type="text" style="width:100%" value="connection_pool_size: 200 -> 5 in inventory/config.yaml"></div>
         <div><label style="font-size:12px;font-weight:600">Concurrent Innocent Deploy (Noise Filter Test)</label><input id="cNoise" type="text" style="width:100%" value="email-template-service v1.1.0"></div>
       </div>
-      <label style="font-size:12px;font-weight:600">Raw Telemetry Stream (newline or same-line records: cohort | status | count)</label>
-      <textarea id="cLogs" rows="5">Mobile_App_v4.2 | 503_TIMEOUT | 1840
+      <label style="font-size:12px;font-weight:600">Raw Telemetry Stream (newline-separated, space-separated, CSV, or JSON: cohort | status | count)</label>
+      <textarea id="cLogs" rows="6" oninput="updateLiveStreamPreview()">Mobile_App_v4.2 | 503_TIMEOUT | 1840
 Mobile_App_v4.2 | 200_OK | 38160
 Mobile_Web | 503_TIMEOUT | 920
 Mobile_Web | 200_OK | 19080
 Partner_API | 503_TIMEOUT | 500
 Partner_API | 200_OK | 2000</textarea>
+      <div class="preview-bar">
+        <span id="streamPreview">Stream pre-check: 6 records across 3 cohorts (60,500 total requests)</span>
+        <span>Parser v2.2 &middot; Multi-Cohort Multi-Delimiter Ready</span>
+      </div>
     </div>
   </div>
 
@@ -267,28 +272,68 @@ function parseConfigChange(rawInput, fallbackFile) {
   };
 }
 
-// Multi-record raw telemetry parser supporting newline-separated and same-line records
+function cleanFieldToken(rawField, prefixPattern, stripBullet = false) {
+  let s = String(rawField || "").trim();
+  if (stripBullet) {
+    s = s.replace(/^[-*\u2022]+\s+/, "");
+  }
+  return s
+    .replace(prefixPattern, "")
+    .replace(/^["\x27]|["\x27]$/g, "")
+    .trim();
+}
+
+// Multi-record raw telemetry parser supporting newline-separated, space-separated, same-line, pipe, CSV, KV, and JSON inputs
 function parseTelemetryRecords(rawLogText) {
   const text = (rawLogText || "").trim();
   const records = [];
   const malformed = [];
   if (!text) return { records, malformed };
 
-  // Split first on newlines and semicolons
+  // 1. JSON array or NDJSON / concatenated JSON objects
+  if (text.startsWith("{") || text.startsWith("[")) {
+    const jsonObjects = text.match(/\{[^{}]*\}/g) || [];
+    for (const objStr of jsonObjects) {
+      try {
+        const obj = JSON.parse(objStr);
+        const cohort = obj.cohort ?? obj.client ?? obj.segment ?? obj.channel ?? "";
+        const status = obj.status ?? obj.code ?? obj.statusCode ?? obj.result ?? "";
+        const count = obj.count ?? obj.requests ?? obj.total ?? obj.value ?? "";
+        records.push({ raw: objStr, cohort: String(cohort), status: String(status), countRaw: String(count) });
+      } catch (_) {
+        malformed.push(objStr);
+      }
+    }
+    if (records.length > 0 || malformed.length > 0) {
+      return { records, malformed };
+    }
+  }
+
+  // 2. Repeated Key-Value records on one or many lines (e.g. cohort=X status=Y count=Z cohort=A status=B count=C)
+  if (/\b(?:cohort|client|segment)\s*[:=]/i.test(text) && /\b(?:status|code)\s*[:=]/i.test(text) && /\b(?:count|requests|total)\s*[:=]/i.test(text) && !text.includes("|") && !text.includes(",")) {
+    const kvRegex = /\b(?:cohort|client|segment)\s*[:=]\s*([^\s|,;]+)\s+(?:status|code)\s*[:=]\s*([^\s|,;]+)\s+(?:count|requests|total)\s*[:=]\s*([^\s|,;]+)/gi;
+    let m;
+    while ((m = kvRegex.exec(text)) !== null) {
+      records.push({ raw: m[0], cohort: m[1].trim(), status: m[2].trim(), countRaw: m[3].trim() });
+    }
+    if (records.length > 0) {
+      return { records, malformed };
+    }
+  }
+
+  // 3. Split on newlines and semicolons, then expand same-line space-packed records
+  // Require the count token to be preceded by start-of-string, pipe, comma, or whitespace (never '.' or '_' inside 'v6.1')
   const roughSegments = text.split(/[\r\n;]+/).map(s => s.trim()).filter(Boolean);
   const normalizedSegments = [];
 
   for (const seg of roughSegments) {
-    // Handle multiple records packed onto the same line separated by whitespace after a numeric count
-    // e.g. "iOS_App_v6.1 | 504_TIMEOUT | 3200 iOS_App_v6.1 | 502_BAD_GATEWAY | 1250"
-    // or   "iOS_App_v6.1, 504_TIMEOUT, 3200 Android_App_v6.1, 504_TIMEOUT, 5700"
-    // or   "iOS_App_v6.1 504_TIMEOUT 3200 Android_App_v6.1 504_TIMEOUT 5700"
-    const expanded = seg.replace(
-      /(\b\d[\d,]*)\s+(?=[A-Za-z_][A-Za-z0-9_.-]*\s*(?:\||,|\t|\s+[A-Za-z0-9_.-]+\s+\d))/g,
-      "$1\n"
+    const cleanedSeg = seg.replace(/^[-*\u2022]+\s+/, "");
+    const expanded = cleanedSeg.replace(
+      /(^|[|,\s])(\d[\d,]*)\s+(?:[-*\u2022]+\s+)?(?=[A-Za-z0-9_][A-Za-z0-9_./-]*\s*(?:\||,|\t|\s+[A-Za-z0-9_./-]+\s+(?:count\s*[:=]\s*)?\d))/g,
+      "$1$2\n"
     );
     for (const sub of expanded.split(/\r?\n/)) {
-      const trimmed = sub.trim();
+      const trimmed = sub.replace(/^[-*\u2022]+\s+/, "").trim();
       if (trimmed) normalizedSegments.push(trimmed);
     }
   }
@@ -296,18 +341,26 @@ function parseTelemetryRecords(rawLogText) {
   for (const segment of normalizedSegments) {
     if (segment.includes("|")) {
       const cells = segment.split("|").map(s => s.trim()).filter((_, idx, arr) => {
-        // Drop leading/trailing empty cells from "| a | b | c |"
         if (idx === 0 && arr[0] === "") return false;
         if (idx === arr.length - 1 && arr[arr.length - 1] === "") return false;
         return true;
       });
-      // Support chained pipe triples on a single line (e.g. a | b | 10 | c | d | 20)
       if (cells.length >= 6 && cells.length % 3 === 0) {
         for (let i = 0; i < cells.length; i += 3) {
-          records.push({ raw: cells.slice(i, i + 3).join(" | "), cohort: cells[i], status: cells[i + 1], countRaw: cells[i + 2] });
+          records.push({
+            raw: cells.slice(i, i + 3).join(" | "),
+            cohort: cleanFieldToken(cells[i], /^(?:cohort|client|segment)\s*[:=]\s*/i, true),
+            status: cleanFieldToken(cells[i + 1], /^(?:status|code)\s*[:=]\s*/i),
+            countRaw: cleanFieldToken(cells[i + 2], /^(?:count|requests|total)\s*[:=]\s*/i)
+          });
         }
       } else if (cells.length === 3) {
-        records.push({ raw: segment, cohort: cells[0], status: cells[1], countRaw: cells[2] });
+        records.push({
+          raw: segment,
+          cohort: cleanFieldToken(cells[0], /^(?:cohort|client|segment)\s*[:=]\s*/i, true),
+          status: cleanFieldToken(cells[1], /^(?:status|code)\s*[:=]\s*/i),
+          countRaw: cleanFieldToken(cells[2], /^(?:count|requests|total)\s*[:=]\s*/i)
+        });
       } else {
         malformed.push(segment);
       }
@@ -315,15 +368,24 @@ function parseTelemetryRecords(rawLogText) {
     }
 
     if (segment.includes(",")) {
-      // Protect thousands-formatted numbers like "30,700" before splitting CSV fields
       const protectedSeg = segment.replace(/(\d),(\d{3})(?!\d)/g, "$1$2");
       const cells = protectedSeg.split(",").map(s => s.trim());
       if (cells.length >= 6 && cells.length % 3 === 0) {
         for (let i = 0; i < cells.length; i += 3) {
-          records.push({ raw: cells.slice(i, i + 3).join(", "), cohort: cells[i], status: cells[i + 1], countRaw: cells[i + 2] });
+          records.push({
+            raw: cells.slice(i, i + 3).join(", "),
+            cohort: cleanFieldToken(cells[i], /^(?:cohort|client|segment)\s*[:=]\s*/i, true),
+            status: cleanFieldToken(cells[i + 1], /^(?:status|code)\s*[:=]\s*/i),
+            countRaw: cleanFieldToken(cells[i + 2], /^(?:count|requests|total)\s*[:=]\s*/i)
+          });
         }
       } else if (cells.length === 3) {
-        records.push({ raw: segment, cohort: cells[0], status: cells[1], countRaw: cells[2] });
+        records.push({
+          raw: segment,
+          cohort: cleanFieldToken(cells[0], /^(?:cohort|client|segment)\s*[:=]\s*/i, true),
+          status: cleanFieldToken(cells[1], /^(?:status|code)\s*[:=]\s*/i),
+          countRaw: cleanFieldToken(cells[2], /^(?:count|requests|total)\s*[:=]\s*/i)
+        });
       } else {
         malformed.push(segment);
       }
@@ -334,10 +396,20 @@ function parseTelemetryRecords(rawLogText) {
     const tokens = segment.split(/\s+/).filter(Boolean);
     if (tokens.length >= 6 && tokens.length % 3 === 0) {
       for (let i = 0; i < tokens.length; i += 3) {
-        records.push({ raw: tokens.slice(i, i + 3).join(" "), cohort: tokens[i], status: tokens[i + 1], countRaw: tokens[i + 2] });
+        records.push({
+          raw: tokens.slice(i, i + 3).join(" "),
+          cohort: cleanFieldToken(tokens[i], /^(?:cohort|client|segment)\s*[:=]\s*/i, true),
+          status: cleanFieldToken(tokens[i + 1], /^(?:status|code)\s*[:=]\s*/i),
+          countRaw: cleanFieldToken(tokens[i + 2], /^(?:count|requests|total)\s*[:=]\s*/i)
+        });
       }
     } else if (tokens.length === 3) {
-      records.push({ raw: segment, cohort: tokens[0], status: tokens[1], countRaw: tokens[2] });
+      records.push({
+        raw: segment,
+        cohort: cleanFieldToken(tokens[0], /^(?:cohort|client|segment)\s*[:=]\s*/i, true),
+        status: cleanFieldToken(tokens[1], /^(?:status|code)\s*[:=]\s*/i),
+        countRaw: cleanFieldToken(tokens[2], /^(?:count|requests|total)\s*[:=]\s*/i)
+      });
     } else {
       malformed.push(segment);
     }
@@ -678,9 +750,18 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) 
   ].join("\n");
 }
 
+function updateLiveStreamPreview() {
+  const el = document.getElementById("streamPreview");
+  const box = document.getElementById("cLogs");
+  if (!el || !box) return;
+  const preview = aggregateCohortMetrics(box.value, "SYNTHETIC");
+  el.textContent = `Stream pre-check: ${preview.validRecordCount} valid records across ${preview.cohorts.length} cohorts (${preview.totalRequests.toLocaleString()} total requests${preview.invalidRecordCount > 0 ? `, ${preview.invalidRecordCount} malformed skipped` : ""})`;
+}
+
 function onScenarioChange() {
   const v = document.getElementById("scSel").value;
   document.getElementById("customBox").style.display = (v === "custom") ? "block" : "none";
+  if (v === "custom") updateLiveStreamPreview();
   resetAll();
 }
 
