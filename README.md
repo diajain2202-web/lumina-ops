@@ -4,7 +4,7 @@
 **Competition:** IIT Bhubaneswar Code Relay 5.0 · **Track:** Web2 — Agentic AI & Automation (TrueFoundry)
 
 - **Live Interactive Prototype:** https://diajain2202-web.github.io/lumina-ops/
-- **End-to-End Demo Video:** https://drive.google.com/drive/folders/1VYoL1Fz7NINv5Yln0ul0bFFzX4B-eW7i?usp=sharing
+- **End-to-End Demo Video:** https://drive.google.com/drive/folders/1VYoL1Fz7NINv5Yln0uI0bFFzX4B-eW7i?usp=sharing
 - **SRE Playbook (`SKILL.md`):** [`skills/lumina-ops-sre/SKILL.md`](skills/lumina-ops-sre/SKILL.md)
 - **Generated Incident Brief:** [`incident_reports/inc-2026-1211-checkout.md`](incident_reports/inc-2026-1211-checkout.md)
 
