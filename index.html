@@ -5,176 +5,573 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LUMINA Ops — Universal Autonomous Outage Responder</title>
 <style>
-:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--bdr:#cbd5e1;--blue:#1e3a8a;--bsoft:#eff6ff;--grn:#166534;--gsoft:#f0fdf4;--red:#991b1b;--amb:#92400e;--asoft:#fffbeb}
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45}
-header{background:var(--ink);color:#fff;padding:16px 26px;border-bottom:4px solid #2563eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:12.5px;color:#cbd5e1}
-.links a{color:#93c5fd;text-decoration:none;font-size:12.5px;font-weight:600;margin-left:14px}
-main{max-width:980px;margin:20px auto;padding:0 16px 40px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px;margin-bottom:14px}
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --surface-subtle:#f8fafc;
+  --ink:#0f172a;
+  --ink-secondary:#334155;
+  --muted:#64748b;
+  --bdr:#e2e8f0;
+  --bdr-strong:#cbd5e1;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --bsoft:#eff6ff;
+  --grn:#15803d;
+  --gsoft:#f0fdf4;
+  --gbdr:#bbf7d0;
+  --red:#b91c1c;
+  --rsoft:#fef2f2;
+  --rbdr:#fecaca;
+  --amb:#b45309;
+  --asoft:#fffbeb;
+  --abdr:#fde68a;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 4px 12px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:12px;
+  background:#f1f5f9;
+  color:#0f172a;
+  padding:2px 6px;
+  border-radius:5px;
+  border:1px solid #e2e8f0;
+}
+
+/* Top Command Header */
+header{
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+  color:#fff;
+  padding:16px 28px;
+  border-bottom:3px solid var(--blue);
+  box-shadow:0 2px 10px rgba(15,23,42,.12);
+}
+.header-inner{
+  max-width:1360px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 8px rgba(37,99,235,.4);
+  flex-shrink:0;
+}
+.brand-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.brand-badge{
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(59,130,246,.2);
+  color:#93c5fd;
+  border:1px solid rgba(147,197,253,.28);
+}
+header p{margin:2px 0 0;font-size:12.5px;color:#94a3b8}
+.links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.links a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#e2e8f0;
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:600;
+  padding:7px 12px;
+  border-radius:8px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.links a:hover{
+  background:rgba(255,255,255,.14);
+  border-color:rgba(147,197,253,.45);
+  color:#fff;
+}
+
+/* Two-Column Operations Dashboard */
+main.dashboard{
+  max-width:1360px;
+  margin:22px auto 48px;
+  padding:0 24px;
+  display:grid;
+  grid-template-columns:390px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+}
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.workspace{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--bdr);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow-sm);
+}
+.card-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--bdr);
+}
+.card-title{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+.card-subtitle{margin:3px 0 0;font-size:12px;color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-select,input,textarea{border:1px solid var(--bdr);border-radius:7px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink)}
-textarea{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
-.btn{background:var(--blue);color:#fff;border:0;padding:9px 15px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer}
+
+/* Form Elements */
+.field-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field-group:last-child{margin-bottom:0}
+.field-label{font-size:11.5px;font-weight:600;color:var(--ink-secondary);letter-spacing:.01em}
+select,input[type="text"],textarea{
+  width:100%;
+  border:1px solid var(--bdr-strong);
+  border-radius:8px;
+  padding:9px 11px;
+  font-size:13px;
+  font-family:inherit;
+  background:#fff;
+  color:var(--ink);
+  transition:border-color .15s,box-shadow .15s;
+}
+select:focus,input[type="text"]:focus,textarea:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(37,99,235,.14);
+}
+textarea{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:12px;
+  line-height:1.45;
+  resize:vertical;
+}
+.action-bar{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  margin-top:12px;
+}
+.btn{
+  background:var(--blue);
+  color:#fff;
+  border:1px solid transparent;
+  padding:9px 15px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:13px;
+  font-family:inherit;
+  cursor:pointer;
+  transition:background .15s,transform .05s,box-shadow .15s;
+}
+.btn:hover:not(:disabled){background:var(--blue-dark);box-shadow:0 2px 6px rgba(37,99,235,.25)}
+.btn:active:not(:disabled){transform:translateY(1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.alt{background:#fff;color:var(--ink);border:1px solid var(--bdr)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:14px}
-.val{font-size:20px;font-weight:700;color:var(--blue)}.ok{color:var(--grn)}.warn{color:var(--red)}.mid{color:var(--amb)}
-.lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:2px}
-.step{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13.5px}
-.step:last-child{border-bottom:0}
-.bdg{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gsoft);color:var(--grn);white-space:nowrap;height:fit-content}
-.bdg.amb{background:var(--asoft);color:var(--amb)}
-.gate{display:none;background:var(--bsoft);border:1.5px solid var(--blue);border-radius:9px;padding:14px;margin-top:12px}
-.healthy-box{display:none;background:var(--gsoft);border:1.5px solid var(--grn);border-radius:9px;padding:14px;margin-top:12px}
-pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.5}
-.custom-box{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--bdr)}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#e2e8f0;color:#1e293b;margin-left:6px}
-.preview-bar{margin-top:6px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.alt{
+  background:#fff;
+  color:var(--ink-secondary);
+  border:1px solid var(--bdr-strong);
+}
+.alt:hover:not(:disabled){background:var(--surface-subtle);border-color:#94a3b8;box-shadow:none}
+
+/* Custom Incident Box & Fault Injection */
+.custom-box{
+  display:none;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed var(--bdr-strong);
+}
+.fgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+.fgrid label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-secondary);margin-bottom:4px}
+.preview-bar{
+  margin-top:6px;
+  padding:6px 10px;
+  border-radius:7px;
+  background:var(--surface-subtle);
+  border:1px solid var(--bdr);
+  font-size:11.5px;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.fi-panel{
+  margin-top:14px;
+  padding:12px;
+  border-radius:9px;
+  background:var(--surface-subtle);
+  border:1px solid var(--bdr);
+}
+.fi-toggle{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+#fiGuardStatus{
+  margin-top:8px;
+  font-size:11.5px;
+  padding:6px 8px;
+  border-radius:6px;
+  background:#fff;
+  border:1px solid var(--bdr);
+}
+
+/* KPI Strip */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+.kpi{
+  background:var(--surface);
+  border:1px solid var(--bdr);
+  border-top:3px solid var(--blue);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .15s;
+}
+.kpi:hover{box-shadow:var(--shadow-md)}
+.kpi.ok{border-top-color:var(--grn);background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 45%)}
+.kpi.warn{border-top-color:var(--red);background:linear-gradient(180deg,#fef2f2 0%,#ffffff 45%)}
+.kpi.mid{border-top-color:var(--amb);background:linear-gradient(180deg,#fffbeb 0%,#ffffff 45%)}
+.val{
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  line-height:1.25;
+  word-break:break-word;
+}
+.kpi.ok .val{color:var(--grn)}
+.kpi.warn .val{color:var(--red)}
+.kpi.mid .val{color:var(--amb)}
+.lbl{
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-top:5px;
+}
+
+/* Badges & SOP Trace */
+.pill{
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--bsoft);
+  color:var(--blue);
+  border:1px solid #bfdbfe;
+  white-space:nowrap;
+}
+#trace{margin-top:4px;font-size:13.5px;color:var(--muted)}
+.trace-empty{
+  padding:22px 16px;
+  text-align:center;
+  border:1px dashed var(--bdr-strong);
+  border-radius:10px;
+  background:var(--surface-subtle);
+  color:var(--muted);
+  font-size:13px;
+}
+.step{
+  display:grid;
+  grid-template-columns:170px minmax(0,1fr);
+  gap:12px;
+  align-items:start;
+  padding:11px 0;
+  border-bottom:1px solid var(--bdr);
+  font-size:13.5px;
+  color:var(--ink-secondary);
+}
+.step:last-child{border-bottom:0;padding-bottom:2px}
+.bdg{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:7px;
+  background:var(--gsoft);
+  color:var(--grn);
+  border:1px solid var(--gbdr);
+  text-align:center;
+  white-space:nowrap;
+}
+.bdg.amb{background:var(--asoft);color:var(--amb);border-color:var(--abdr)}
+
+/* Callout Gates */
+.gate{
+  display:none;
+  background:var(--bsoft);
+  border:1.5px solid #93c5fd;
+  border-left:4px solid var(--blue);
+  border-radius:10px;
+  padding:16px;
+  margin-top:14px;
+}
+.gate-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.healthy-box{
+  display:none;
+  background:var(--gsoft);
+  border:1.5px solid var(--gbdr);
+  border-left:4px solid var(--grn);
+  border-radius:10px;
+  padding:16px;
+  margin-top:14px;
+}
+
+/* Incident Brief Preview */
+pre{
+  margin:0;
+  background:#0f172a;
+  color:#e2e8f0;
+  padding:16px;
+  border-radius:10px;
+  border:1px solid #1e293b;
+  overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:12px;
+  line-height:1.55;
+}
+
+/* Responsive Breakpoints */
+@media (max-width:1080px){
+  main.dashboard{grid-template-columns:1fr;padding:0 16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  header{padding:14px 16px}
+  .grid{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:6px}
+  .bdg{width:fit-content}
+}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>LUMINA Ops &middot; Universal Autonomous Outage Responder</h1>
-    <p>Team Lumina (Somya Chanda &amp; Dia Jain) &middot; Service-Agnostic TrueForge + FastMCP + GitHub SRE Playbook</p>
-  </div>
-  <div class="links">
-    <a href="https://github.com/diajain2202-web/lumina-ops" target="_blank">GitHub Repo</a>
-    <a href="https://github.com/diajain2202-web/lumina-ops/blob/main/skills/lumina-ops-sre/SKILL.md" target="_blank">SKILL.md SOP</a>
-    <a href="https://drive.google.com/drive/folders/1VYoL1Fz7NINv5Yln0ul0bFFzX4B-eW7i?usp=sharing" target="_blank">Demo Video</a>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-row">
+          <h1>LUMINA Ops</h1>
+          <span class="brand-badge">Universal Autonomous Outage Responder</span>
+        </div>
+        <p>Team Lumina (Somya Chanda &amp; Dia Jain) &middot; Service-Agnostic TrueForge + FastMCP + GitHub SRE Playbook</p>
+      </div>
+    </div>
+    <nav class="links" aria-label="Project Links">
+      <a href="https://github.com/diajain2202-web/lumina-ops" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://github.com/diajain2202-web/lumina-ops/blob/main/skills/lumina-ops-sre/SKILL.md" target="_blank" rel="noopener">SKILL.md SOP</a>
+    </nav>
   </div>
 </header>
-<main>
-  <div class="card">
-    <div class="row">
-      <div>
-        <strong>Select Any Microservice P1 Incident (or Inject Custom Telemetry)</strong>
-        <div style="font-size:12.5px;color:var(--muted)">Evaluates incident eligibility thresholds, parses config diffs, computes per-cohort denominators, and verifies recovery.</div>
+
+<main class="dashboard">
+  <aside class="sidebar">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Incident &amp; Telemetry Source</h2>
+          <p class="card-subtitle">Select a P1 preset or inject custom service telemetry, diffs, and noise filters.</p>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+
+      <div class="field-group">
+        <label class="field-label" for="scSel">Microservice Scenario</label>
         <select id="scSel" onchange="onScenarioChange()">
           <option value="checkout">1. checkout-service (DB Pool Exhaustion — Benchmark)</option>
           <option value="auth">2. auth-service (Redis Connection Stampede)</option>
           <option value="payment">3. payment-gateway (Webhook Timeout Spike)</option>
           <option value="custom">4. + Custom Incident (Enter Any Service &amp; Logs)</option>
         </select>
+      </div>
+
+      <div class="action-bar">
         <button id="runBtn" class="btn" onclick="startTriage()">Run Universal Triage</button>
         <button class="btn alt" onclick="resetAll()">Reset</button>
       </div>
-    </div>
-    <div id="customBox" class="custom-box">
-      <div class="fgrid">
-        <div><label style="font-size:12px;font-weight:600">Target Service &amp; Version</label><input id="cSvc" type="text" style="width:100%" value="inventory-service v2.3.0"></div>
-        <div><label style="font-size:12px;font-weight:600">Stable Rollback Version</label><input id="cPrev" type="text" style="width:100%" value="inventory-service v2.2.4"></div>
-        <div><label style="font-size:12px;font-weight:600">Suspected Config Change (key: old -&gt; new)</label><input id="cDiff" type="text" style="width:100%" value="connection_pool_size: 200 -> 5 in inventory/config.yaml"></div>
-        <div><label style="font-size:12px;font-weight:600">Concurrent Innocent Deploy (Noise Filter Test)</label><input id="cNoise" type="text" style="width:100%" value="email-template-service v1.1.0"></div>
-      </div>
-      <label style="font-size:12px;font-weight:600">Raw Telemetry Stream (newline-separated, space-separated, CSV, or JSON: cohort | status | count)</label>
-      <textarea id="cLogs" rows="6" oninput="updateLiveStreamPreview()">Mobile_App_v4.2 | 503_TIMEOUT | 1840
+
+      <div id="customBox" class="custom-box">
+        <div class="fgrid">
+          <div><label for="cSvc">Target Service &amp; Version</label><input id="cSvc" type="text" value="inventory-service v2.3.0"></div>
+          <div><label for="cPrev">Stable Rollback Version</label><input id="cPrev" type="text" value="inventory-service v2.2.4"></div>
+          <div><label for="cDiff">Suspected Config Change (key: old -&gt; new)</label><input id="cDiff" type="text" value="connection_pool_size: 200 -> 5 in inventory/config.yaml"></div>
+          <div><label for="cNoise">Concurrent Innocent Deploy (Noise Filter Test)</label><input id="cNoise" type="text" value="email-template-service v1.1.0"></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cLogs">Raw Telemetry Stream (newline, space, CSV, or JSON: cohort | status | count)</label>
+          <textarea id="cLogs" rows="6" oninput="updateLiveStreamPreview()">Mobile_App_v4.2 | 503_TIMEOUT | 1840
 Mobile_App_v4.2 | 200_OK | 38160
 Mobile_Web | 503_TIMEOUT | 920
 Mobile_Web | 200_OK | 19080
 Partner_API | 503_TIMEOUT | 500
 Partner_API | 200_OK | 2000</textarea>
-      <div class="preview-bar">
-        <span id="streamPreview">Stream pre-check: 6 valid records across 3 cohorts (60,500 total requests)</span>
-        <span>Parser v2.3 &middot; Eligibility Gate + Multi-Cohort Ready</span>
-      </div>
-      <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--bdr)">
-        <div class="row" style="margin-bottom:8px">
-          <div>
-            <strong style="font-size:12.5px">Controlled Fault Injection (Synthetic / Staging Only)</strong>
-            <span style="font-size:11.5px;color:var(--muted)">&mdash; Disabled by default; requires an explicitly designated synthetic/staging environment.</span>
-          </div>
-          <label style="font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px">
-            <input id="fiEnabled" type="checkbox" onchange="onFaultInjectionToggle()">
-            Enable Fault Injection
-          </label>
-        </div>
-        <div id="fiControls" class="fgrid" style="display:none">
-          <div>
-            <label style="font-size:12px;font-weight:600">Target Environment Guardrail</label>
-            <select id="fiEnv" style="width:100%" onchange="syncFaultInjectionState()">
-              <option value="production">production (Guardrail Active — Blocked)</option>
-              <option value="staging">staging (Designated Non-Production)</option>
-              <option value="synthetic">synthetic (Designated Synthetic Lab)</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:12px;font-weight:600">Injected Fault Scenario</label>
-            <select id="fiScenario" style="width:100%" onchange="syncFaultInjectionState()">
-              <option value="none">None (Normal Execution)</option>
-              <option value="remediation_failure">1. Remediation Execution Failure</option>
-              <option value="health_check_failure">2. Post-Remediation Health-Check Failure (UNHEALTHY)</option>
-            </select>
+          <div class="preview-bar">
+            <span id="streamPreview">Stream pre-check: 6 valid records across 3 cohorts (60,500 total requests)</span>
+            <span>Parser v2.3 &middot; Eligibility Gate + Multi-Cohort Ready</span>
           </div>
         </div>
-        <div id="fiGuardStatus" style="font-size:12px;color:var(--muted);display:none"></div>
-      </div>
-    </div>
-  </div>
 
-  <div class="grid">
-    <div id="kErr" class="kpi"><div class="val" id="vErr">0.1%</div><div class="lbl" id="lErr">Service Error Rate</div></div>
-    <div class="kpi"><div class="val" id="vFail">0</div><div class="lbl">Total Failed Requests</div></div>
-    <div class="kpi"><div class="val" id="vCohRate">&mdash;</div><div class="lbl">Highest Error-Rate Cohort</div></div>
-    <div class="kpi"><div class="val" id="vCohVol">&mdash;</div><div class="lbl">Highest Failure-Volume Cohort</div></div>
-  </div>
-
-  <div class="card">
-    <div class="row">
-      <strong>Universal 6-Stage SOP Execution Trace (TrueForge + FastMCP)<span id="telBadge" class="pill">SYNTHETIC TELEMETRY</span></strong>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)">
-        <div>
-          Pre-Triage Health:
-          <select id="preHealthSel" style="padding:4px 8px;font-size:12px">
-            <option value="auto">Pre-Triage Probe: Auto (Telemetry + Health)</option>
-            <option value="healthy">Pre-Triage Probe: Healthy (118ms)</option>
-            <option value="degraded">Pre-Triage Probe: Degraded / Latency Spike (420ms)</option>
-          </select>
+        <div class="fi-panel">
+          <div class="row" style="margin-bottom:6px">
+            <div>
+              <strong style="font-size:12px;color:var(--ink)">Controlled Fault Injection</strong>
+              <div style="font-size:11px;color:var(--muted)">Synthetic / staging only &mdash; disabled by default.</div>
+            </div>
+            <label class="fi-toggle" for="fiEnabled">
+              <input id="fiEnabled" type="checkbox" onchange="onFaultInjectionToggle()">
+              Enable
+            </label>
+          </div>
+          <div id="fiControls" class="fgrid" style="display:none;margin-top:8px;margin-bottom:0">
+            <div>
+              <label for="fiEnv">Target Environment Guardrail</label>
+              <select id="fiEnv" onchange="syncFaultInjectionState()">
+                <option value="production">production (Guardrail Active — Blocked)</option>
+                <option value="staging">staging (Designated Non-Production)</option>
+                <option value="synthetic">synthetic (Designated Synthetic Lab)</option>
+              </select>
+            </div>
+            <div>
+              <label for="fiScenario">Injected Fault Scenario</label>
+              <select id="fiScenario" onchange="syncFaultInjectionState()">
+                <option value="none">None (Normal Execution)</option>
+                <option value="remediation_failure">1. Remediation Execution Failure</option>
+                <option value="health_check_failure">2. Post-Remediation Health-Check Failure (UNHEALTHY)</option>
+              </select>
+            </div>
+          </div>
+          <div id="fiGuardStatus" style="display:none"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
         <div>
-          Post-Action Check:
-          <select id="verifySel" style="padding:4px 8px;font-size:12px">
-          <option value="verified">Post-Action Health: Enabled (Healthy)</option>
-          <option value="unverified">Post-Action Health: Unavailable / Unverified</option>
-          <option value="degraded">Post-Action Health: Latency / Health Degraded</option>
-          <option value="unhealthy">Post-Action Health: UNHEALTHY (Threshold Breach)</option>
+          <h2 class="card-title">Health &amp; Verification Probes</h2>
+          <p class="card-subtitle">Configure pre-triage eligibility and post-action recovery simulation.</p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="preHealthSel">Pre-Triage Health Probe</label>
+        <select id="preHealthSel">
+          <option value="auto">Auto (Telemetry + Health)</option>
+          <option value="healthy">Healthy (118ms)</option>
+          <option value="degraded">Degraded / Latency Spike (420ms)</option>
         </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="verifySel">Post-Action Health Check</label>
+        <select id="verifySel">
+          <option value="verified">Enabled (Healthy)</option>
+          <option value="unverified">Unavailable / Unverified</option>
+          <option value="degraded">Latency / Health Degraded</option>
+          <option value="unhealthy">UNHEALTHY (Threshold Breach)</option>
+        </select>
+      </div>
+    </section>
+  </aside>
+
+  <section class="workspace">
+    <div class="grid">
+      <div id="kErr" class="kpi"><div class="val" id="vErr">0.1%</div><div class="lbl" id="lErr">Service Error Rate</div></div>
+      <div class="kpi"><div class="val" id="vFail">0</div><div class="lbl">Total Failed Requests</div></div>
+      <div class="kpi"><div class="val" id="vCohRate">&mdash;</div><div class="lbl">Highest Error-Rate Cohort</div></div>
+      <div class="kpi"><div class="val" id="vCohVol">&mdash;</div><div class="lbl">Highest Failure-Volume Cohort</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Universal 6-Stage SOP Execution Trace</h2>
+          <p class="card-subtitle">TrueForge Orchestration &middot; Shielded FastMCP Tools &middot; Deterministic Denominator Math</p>
+        </div>
+        <span id="telBadge" class="pill">SYNTHETIC TELEMETRY</span>
+      </div>
+
+      <div id="trace">
+        <div class="trace-empty">Choose any service scenario on the left and click <strong>Run Universal Triage</strong>.</div>
+      </div>
+
+      <div id="noIncidentBanner" class="healthy-box">
+        <strong style="color:var(--grn)" id="noIncidentTitle">NO_INCIDENT / HEALTHY — No Remediation Required</strong>
+        <div id="noIncidentDesc" style="font-size:13px;margin-top:6px;color:var(--ink-secondary)"></div>
+      </div>
+
+      <div id="gate" class="gate">
+        <strong style="color:var(--blue-dark)">Human-in-the-Loop Approval Gate (Shielded MCP Tools Locked)</strong>
+        <div id="gateDesc" style="font-size:13px;margin:6px 0 0;color:var(--ink-secondary)"></div>
+        <div class="gate-actions">
+          <button class="btn" onclick="approve('A')">Approve Option A: Full Rollback to Stable Build</button>
+          <button class="btn alt" onclick="approve('B')">Approve Option B: Enable Safe Mode Throttle</button>
+        </div>
+      </div>
+
+      <div id="retryGate" class="gate" style="background:var(--rsoft);border-color:var(--rbdr);border-left-color:var(--red)">
+        <strong style="color:var(--red)">Remediation Execution Failed &mdash; Safe Retry or Alternative Action Available</strong>
+        <div id="retryDesc" style="font-size:13px;margin:6px 0 0;color:var(--ink-secondary)"></div>
+        <div class="gate-actions">
+          <button id="retrySameBtn" class="btn" onclick="retrySameRemediation()">Safe Retry Attempted Action</button>
+          <button id="altRemBtn" class="btn alt" onclick="switchToAlternativeRemediation()">Switch to Alternative Remediation</button>
         </div>
       </div>
     </div>
-    <div id="trace" style="margin-top:8px;font-size:13.5px;color:var(--muted)">Choose any service scenario above and click <strong>Run Universal Triage</strong>.</div>
-    <div id="noIncidentBanner" class="healthy-box">
-      <strong style="color:var(--grn)" id="noIncidentTitle">NO_INCIDENT / HEALTHY — No Remediation Required</strong>
-      <div id="noIncidentDesc" style="font-size:13px;margin-top:6px"></div>
-    </div>
-    <div id="gate" class="gate">
-      <strong style="color:var(--blue)">Human-in-the-Loop Approval Gate (Shielded MCP Tools Locked)</strong>
-      <div id="gateDesc" style="font-size:13px;margin:6px 0 10px"></div>
-      <button class="btn" onclick="approve('A')">Approve Option A: Full Rollback to Stable Build</button>
-      <button class="btn alt" onclick="approve('B')">Approve Option B: Enable Safe Mode Throttle</button>
-    </div>
-  </div>
-    <div id="retryGate" class="gate" style="background:#fef2f2;border-color:var(--red)">
-      <strong style="color:var(--red)">Remediation Execution Failed &mdash; Safe Retry or Alternative Action Available</strong>
-      <div id="retryDesc" style="font-size:13px;margin:6px 0 10px"></div>
-      <button id="retrySameBtn" class="btn" onclick="retrySameRemediation()">Safe Retry Attempted Action</button>
-      <button id="altRemBtn" class="btn alt" onclick="switchToAlternativeRemediation()">Switch to Alternative Remediation</button>
-    </div>
-    </div>
 
-  <div id="briefCard" class="card" style="display:none">
-    <div class="row" style="margin-bottom:8px">
-      <strong id="briefTitle">Published Incident Brief</strong>
-      <button class="btn alt" onclick="downloadBrief()">Download .md Brief</button>
+    <div id="briefCard" class="card" style="display:none">
+      <div class="card-header" style="align-items:center">
+        <div>
+          <h2 class="card-title" id="briefTitle">Published Incident Brief</h2>
+          <p class="card-subtitle">Standardized dual-action Markdown postmortem generated from verified telemetry.</p>
+        </div>
+        <button class="btn alt" onclick="downloadBrief()">Download .md Brief</button>
+      </div>
+      <pre id="briefPre"></pre>
     </div>
-    <pre id="briefPre"></pre>
-  </div>
+  </section>
 </main>
 <script>
 const INCIDENT_THRESHOLDS = {
@@ -1208,7 +1605,7 @@ function resetAll() {
   activeData = null;
   lastMd = "";
   document.getElementById("runBtn").disabled = false;
-  document.getElementById("trace").innerHTML = 'Choose any service scenario above and click <strong>Run Universal Triage</strong>.';
+  document.getElementById("trace").innerHTML = '<div class="trace-empty">Choose any service scenario on the left and click <strong>Run Universal Triage</strong>.</div>';
   document.getElementById("gate").style.display = "none";
   document.getElementById("retryGate").style.display = "none";
   document.getElementById("noIncidentBanner").style.display = "none";
