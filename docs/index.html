@@ -809,11 +809,23 @@ function buildRemediationStrategy(opt, d, attemptNum = 1, faultOverride = null) 
 }
 
 // Fresh post-remediation telemetry collection & threshold verification (kept strictly separate from pre-action metrics)
+function dedupeList(items) {
+  const seen = new Set();
+  const out = [];
+  for (const item of (items || [])) {
+    const val = String(item || "").trim();
+    if (!val || seen.has(val)) continue;
+    seen.add(val);
+    out.push(val);
+  }
+  return out;
+}
+
+// Fresh post-remediation health-check telemetry (strictly separate from pre-action incident metrics)
 function runPostRemediationVerification(d, strategy, verificationMode, faultOverride = null) {
   const fi = faultOverride || resolveFaultInjectionConfig(d.faultInjection, d.metrics.telemetrySourceType);
   const injectHealthFailure = Boolean(fi && fi.active && fi.scenario === "health_check_failure");
   const mode = injectHealthFailure ? "unhealthy" : (verificationMode || "verified");
-  const initialErr = d.metrics.globalErrorRatePct;
   const remediationSucceeded = Boolean(strategy && strategy.executionSucceeded !== false);
 
   if (!remediationSucceeded) {
@@ -824,44 +836,32 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: false,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      verificationOutcomeLabel: "NOT_EXECUTED",
+      recoveryVerificationStatus: "NOT_EXECUTED",
       failedThresholds: [],
-      errorRateImproved: false,
       metrics: {
-        errorRatePct: null,
-        errorRateStr: "NOT_COLLECTED (remediation failed)",
-        successRatePct: null,
-        successRateStr: "NOT_COLLECTED",
-        latencyMs: null,
-        latencyStr: "NOT_VERIFIED",
-        serviceHealth: "DEGRADED"
-      },
-      checks: {
-        errorRatePass: false,
-        successRatePass: false,
-        latencyPass: false,
-        serviceHealthPass: false
+        errorRateStr: "NOT_AVAILABLE",
+        successRateStr: "NOT_AVAILABLE",
+        latencyStr: "NOT_AVAILABLE",
+        serviceHealth: "NOT_AVAILABLE",
+        postActionRequestCount: "NOT_AVAILABLE",
+        postActionFailureCount: "NOT_AVAILABLE"
       },
       evidence: [
-        `Post-action telemetry & health verification not confirmed because remediation execution failed: ${strategy.failureReason}`
+        `Post-action health verification not executed because remediation failed: ${strategy.failureReason}`
       ]
     };
   }
 
   if (mode === "unhealthy") {
-    const observedErr = 3.4;
-    const observedSuccess = 96.6;
-    const observedLatency = 640;
-    const errorRatePass = observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct;
-    const successRatePass = observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct;
-    const latencyPass = observedLatency <= RECOVERY_THRESHOLDS.maxLatencyMs;
-    const serviceHealthPass = false;
-    const failedThresholds = [
-      !errorRatePass ? `error_rate=${observedErr}% (exceeds max <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%)` : null,
-      !successRatePass ? `success_rate=${observedSuccess}% (below min >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%)` : null,
-      !latencyPass ? `p95_latency=${observedLatency}ms (exceeds max <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)` : null,
+    const observedErrStr = "3.4%";
+    const observedSuccessStr = "96.6%";
+    const observedLatencyStr = "640 ms";
+    const failedThresholds = dedupeList([
+      `error_rate=${observedErrStr} (exceeds max <= ${RECOVERY_THRESHOLDS.maxErrorRatePct}%)`,
+      `success_rate=${observedSuccessStr} (below min >= ${RECOVERY_THRESHOLDS.minSuccessRatePct}%)`,
+      `p95_latency=${observedLatencyStr} (exceeds max <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`,
       `service_health=UNHEALTHY (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`
-    ].filter(Boolean);
+    ]);
 
     return {
       mode: "unhealthy",
@@ -870,33 +870,30 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: true,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      verificationOutcomeLabel: "FAILED",
+      recoveryVerificationStatus: "FAILED",
       failedThresholds,
-      errorRateImproved: observedErr < initialErr,
       metrics: {
-        errorRatePct: observedErr,
-        errorRateStr: observedErr + "%",
-        successRatePct: observedSuccess,
-        successRateStr: observedSuccess + "%",
-        latencyMs: observedLatency,
-        latencyStr: observedLatency + " ms",
-        serviceHealth: "UNHEALTHY"
-      },
-      checks: {
-        errorRatePass,
-        successRatePass,
-        latencyPass,
-        serviceHealthPass
+        errorRateStr: observedErrStr,
+        successRateStr: observedSuccessStr,
+        latencyStr: observedLatencyStr,
+        serviceHealth: "UNHEALTHY",
+        postActionRequestCount: "NOT_MEASURED",
+        postActionFailureCount: "NOT_MEASURED"
       },
       evidence: [
-        `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, p95_latency=${observedLatency}ms, service_health=UNHEALTHY.`
+        `Post-action health check (${d.metrics.telemetrySourceType}): service_health=UNHEALTHY, error_rate=${observedErrStr}, success_rate=${observedSuccessStr}, p95_latency=${observedLatencyStr}.`
       ]
     };
   }
 
   if (mode === "unverified") {
-    const observedErr = strategy.actionType === "FULL_ROLLBACK" ? 0.1 : 0.5;
-    const observedSuccess = Number((100 - observedErr).toFixed(2));
+    const observedErrStr = strategy.actionType === "FULL_ROLLBACK" ? "0.1%" : "0.5%";
+    const observedSuccessStr = strategy.actionType === "FULL_ROLLBACK" ? "99.9%" : "99.5%";
+    const failedThresholds = dedupeList([
+      `independent_health_check=UNAVAILABLE (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`,
+      `p95_latency=NOT_AVAILABLE (required <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`
+    ]);
+
     return {
       mode,
       telemetryType: d.metrics.telemetrySourceType,
@@ -904,37 +901,31 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: false,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      verificationOutcomeLabel: "UNVERIFIED",
-      failedThresholds: [
-        `independent_health_check=UNAVAILABLE (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`,
-        `p95_latency=UNAVAILABLE (required <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`
-      ],
-      errorRateImproved: observedErr < initialErr,
+      recoveryVerificationStatus: "UNVERIFIED",
+      failedThresholds,
       metrics: {
-        errorRatePct: observedErr,
-        errorRateStr: observedErr + "%",
-        successRatePct: observedSuccess,
-        successRateStr: observedSuccess + "%",
-        latencyMs: null,
-        latencyStr: "UNAVAILABLE",
-        serviceHealth: "UNAVAILABLE"
-      },
-      checks: {
-        errorRatePass: observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct,
-        successRatePass: observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct,
-        latencyPass: false,
-        serviceHealthPass: false
+        errorRateStr: observedErrStr,
+        successRateStr: observedSuccessStr,
+        latencyStr: "NOT_AVAILABLE",
+        serviceHealth: "UNAVAILABLE",
+        postActionRequestCount: "NOT_MEASURED",
+        postActionFailureCount: "NOT_MEASURED"
       },
       evidence: [
-        `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, independent health probe unavailable.`
+        `Post-action health check (${d.metrics.telemetrySourceType}): error_rate=${observedErrStr}, success_rate=${observedSuccessStr}, p95_latency=NOT_AVAILABLE, service_health=UNAVAILABLE.`
       ]
     };
   }
 
   if (mode === "degraded") {
-    const observedErr = 0.8;
-    const observedSuccess = 99.2;
-    const observedLatency = 420;
+    const observedErrStr = "0.8%";
+    const observedSuccessStr = "99.2%";
+    const observedLatencyStr = "420 ms";
+    const failedThresholds = dedupeList([
+      `p95_latency=${observedLatencyStr} (exceeds max <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`,
+      `service_health=DEGRADED (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`
+    ]);
+
     return {
       mode,
       telemetryType: d.metrics.telemetrySourceType,
@@ -942,86 +933,63 @@ function runPostRemediationVerification(d, strategy, verificationMode, faultOver
       independentHealthVerified: true,
       recoveryConfirmed: false,
       allThresholdsPassed: false,
-      verificationOutcomeLabel: "FAILED",
-      failedThresholds: [
-        `p95_latency=${observedLatency}ms (exceeds max <= ${RECOVERY_THRESHOLDS.maxLatencyMs}ms)`,
-        `service_health=DEGRADED (required == ${RECOVERY_THRESHOLDS.requiredServiceHealth})`
-      ],
-      errorRateImproved: observedErr < initialErr,
+      recoveryVerificationStatus: "FAILED",
+      failedThresholds,
       metrics: {
-        errorRatePct: observedErr,
-        errorRateStr: observedErr + "%",
-        successRatePct: observedSuccess,
-        successRateStr: observedSuccess + "%",
-        latencyMs: observedLatency,
-        latencyStr: observedLatency + " ms",
-        serviceHealth: "DEGRADED"
-      },
-      checks: {
-        errorRatePass: observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct,
-        successRatePass: observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct,
-        latencyPass: observedLatency <= RECOVERY_THRESHOLDS.maxLatencyMs,
-        serviceHealthPass: false
+        errorRateStr: observedErrStr,
+        successRateStr: observedSuccessStr,
+        latencyStr: observedLatencyStr,
+        serviceHealth: "DEGRADED",
+        postActionRequestCount: "NOT_MEASURED",
+        postActionFailureCount: "NOT_MEASURED"
       },
       evidence: [
-        `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, p95_latency=${observedLatency}ms, service_health=DEGRADED.`
+        `Post-action health check (${d.metrics.telemetrySourceType}): error_rate=${observedErrStr}, success_rate=${observedSuccessStr}, p95_latency=${observedLatencyStr}, service_health=DEGRADED.`
       ]
     };
   }
 
-  const observedErr = strategy.actionType === "FULL_ROLLBACK" ? 0.1 : 0.5;
-  const observedSuccess = Number((100 - observedErr).toFixed(2));
-  const observedLatency = strategy.actionType === "FULL_ROLLBACK" ? 112 : 185;
-  const errorRatePass = observedErr <= RECOVERY_THRESHOLDS.maxErrorRatePct;
-  const successRatePass = observedSuccess >= RECOVERY_THRESHOLDS.minSuccessRatePct;
-  const latencyPass = observedLatency <= RECOVERY_THRESHOLDS.maxLatencyMs;
-  const serviceHealthPass = true;
-  const allPassed = errorRatePass && successRatePass && latencyPass && serviceHealthPass;
+  const observedErrStr = strategy.actionType === "FULL_ROLLBACK" ? "0.1%" : "0.5%";
+  const observedSuccessStr = strategy.actionType === "FULL_ROLLBACK" ? "99.9%" : "99.5%";
+  const observedLatencyStr = strategy.actionType === "FULL_ROLLBACK" ? "112 ms" : "185 ms";
 
   return {
     mode: "verified",
     telemetryType: d.metrics.telemetrySourceType,
     freshTelemetryCollected: true,
     independentHealthVerified: true,
-    recoveryConfirmed: allPassed,
-    allThresholdsPassed: allPassed,
-    verificationOutcomeLabel: allPassed ? "PASSED" : "FAILED",
+    recoveryConfirmed: true,
+    allThresholdsPassed: true,
+    recoveryVerificationStatus: "PASSED",
     failedThresholds: [],
-    errorRateImproved: observedErr < initialErr,
     metrics: {
-      errorRatePct: observedErr,
-      errorRateStr: observedErr + "%",
-      successRatePct: observedSuccess,
-      successRateStr: observedSuccess + "%",
-      latencyMs: observedLatency,
-      latencyStr: observedLatency + " ms",
-      serviceHealth: "HEALTHY"
-    },
-    checks: {
-      errorRatePass,
-      successRatePass,
-      latencyPass,
-      serviceHealthPass
+      errorRateStr: observedErrStr,
+      successRateStr: observedSuccessStr,
+      latencyStr: observedLatencyStr,
+      serviceHealth: "HEALTHY",
+      postActionRequestCount: "NOT_MEASURED",
+      postActionFailureCount: "NOT_MEASURED"
     },
     evidence: [
-      `Fresh post-action probe (${d.metrics.telemetrySourceType}): error_rate=${observedErr}%, success_rate=${observedSuccess}%, p95_latency=${observedLatency}ms, service_health=HEALTHY.`
+      `Post-action health check (${d.metrics.telemetrySourceType}): error_rate=${observedErrStr}, success_rate=${observedSuccessStr}, p95_latency=${observedLatencyStr}, service_health=HEALTHY.`
     ]
   };
 }
 
-// Explicit incident lifecycle states: REMEDIATION_FAILED | RECOVERY_FAILED | MITIGATED | RECOVERING | RESOLVED
+// Explicit incident lifecycle rules:
+// - Remediation execution failure -> REMEDIATION_FAILED
+// - Remediation succeeds but independent health verification fails -> RECOVERY_FAILED
+// - Full rollback succeeds and all recovery thresholds pass -> RESOLVED
+// - Safe-mode throttle succeeds and all recovery thresholds pass -> MITIGATED
 function determineIncidentStatus(strategy, verification) {
-  if (strategy && strategy.executionSucceeded === false) {
+  if (!strategy || strategy.executionSucceeded === false) {
     return "REMEDIATION_FAILED";
   }
-  if (verification && verification.metrics && verification.metrics.serviceHealth === "UNHEALTHY") {
+  if (!verification || !verification.independentHealthVerified) {
     return "RECOVERY_FAILED";
   }
-  if (!verification || !verification.independentHealthVerified) {
-    return verification && verification.errorRateImproved ? "MITIGATED" : "RECOVERING";
-  }
-  if (!verification.allThresholdsPassed) {
-    return "RECOVERING";
+  if (!verification.allThresholdsPassed || verification.metrics.serviceHealth !== RECOVERY_THRESHOLDS.requiredServiceHealth) {
+    return "RECOVERY_FAILED";
   }
   if (strategy.actionType === "SAFE_MODE_THROTTLE") {
     return "MITIGATED";
@@ -1029,13 +997,33 @@ function determineIncidentStatus(strategy, verification) {
   return "RESOLVED";
 }
 
-function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) {
+function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, attemptHistory = []) {
   const m = d.metrics;
   const v = verification;
-  const remOutcome = strategy.executionSucceeded === false ? "FAILED" : "SUCCESS";
-  const verOutcome = v.recoveryConfirmed
-    ? "PASSED"
-    : (v.independentHealthVerified ? "FAILED" : (v.freshTelemetryCollected ? "UNVERIFIED" : "NOT_EXECUTED"));
+  const remStatus = strategy.executionSucceeded === false ? "FAILED" : "SUCCESS";
+  const verStatus = v.recoveryVerificationStatus || (v.recoveryConfirmed ? "PASSED" : "FAILED");
+  const uniqueFailedThresholds = dedupeList(v.failedThresholds);
+  const failedThresholdsText = uniqueFailedThresholds.length > 0
+    ? uniqueFailedThresholds.join("; ")
+    : "None";
+
+  const historySource = Array.isArray(attemptHistory) && attemptHistory.length > 0
+    ? attemptHistory
+    : [{
+        attemptNumber: strategy.attemptNumber || 1,
+        option: strategy.option,
+        actionType: strategy.actionType,
+        commandSummary: strategy.commandSummary,
+        executionOutcomeLabel: remStatus,
+        failureReason: strategy.failureReason || null,
+        runtimeOutcome: strategy.runtimeOutcome
+      }];
+
+  const historyLines = historySource.map(h => {
+    const outcome = h.executionOutcomeLabel || (h.executionSucceeded === false ? "FAILED" : "SUCCESS");
+    const reasonPart = outcome === "FAILED" && h.failureReason ? ` — Reason: ${h.failureReason}` : ` — ${h.runtimeOutcome}`;
+    return `- Attempt #${h.attemptNumber}: ${h.actionType} (Option ${h.option}, \`${h.commandSummary}\`) -> ${outcome}${reasonPart}`;
+  }).join("\n");
 
   const cohLines = m.cohorts.length > 0
     ? m.cohorts.map(c =>
@@ -1043,33 +1031,38 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) 
       ).join("\n")
     : "- No valid telemetry records parsed (empty or malformed stream).";
 
-  const failedThresholdsText = v.failedThresholds && v.failedThresholds.length > 0
-    ? v.failedThresholds.join("; ")
-    : "None";
+  const preActionLines = [
+    `- Pre-action request count (${m.telemetrySourceType}): ${m.totalRequests.toLocaleString()}`,
+    `- Pre-action failure count (${m.telemetrySourceType}): ${m.totalFailed.toLocaleString()}`,
+    `- Pre-action success count (${m.telemetrySourceType}): ${m.totalSucceeded.toLocaleString()}`,
+    `- Pre-action error rate (${m.telemetrySourceType}): ${m.globalErrorRateStr} (success rate ${m.globalSuccessRateStr})`
+  ].join("\n");
 
-  const preActionSummary = `Pre-action telemetry (${m.telemetrySourceType}): ${m.totalRequests.toLocaleString()} total requests, ${m.totalFailed.toLocaleString()} failed requests, ${m.totalSucceeded.toLocaleString()} successful requests, ${m.globalErrorRateStr} error rate (${m.globalSuccessRateStr} success rate)`;
+  const postActionLines = [
+    `- Post-action request count (${v.telemetryType}): ${v.metrics.postActionRequestCount}`,
+    `- Post-action failure count (${v.telemetryType}): ${v.metrics.postActionFailureCount}`,
+    `- Post-action error rate (${v.telemetryType}): ${v.metrics.errorRateStr}`,
+    `- Post-action success rate (${v.telemetryType}): ${v.metrics.successRateStr}`,
+    `- Post-action p95 latency (${v.telemetryType}): ${v.metrics.latencyStr}`,
+    `- Post-action service health (${v.telemetryType}): ${v.metrics.serviceHealth}`
+  ].join("\n");
 
-  const postActionSummary = v.freshTelemetryCollected
-    ? `Post-action telemetry (${v.telemetryType}): error rate ${v.metrics.errorRateStr}, success rate ${v.metrics.successRateStr}, p95 latency ${v.metrics.latencyStr}, service health ${v.metrics.serviceHealth} (post-action request/failure counts not fabricated)`
-    : `Post-action telemetry (${v.telemetryType}): not collected because remediation execution failed`;
-
-  const actionSection = strategy.executionSucceeded === false
+  const actionDetails = strategy.executionSucceeded === false
     ? [
-        `- Attempted Action: ${strategy.actionType} (\`${strategy.commandSummary}\`, attempt #${strategy.attemptNumber || 1})`,
-        `- Remediation execution: FAILED`,
-        `- Failure Reason: ${strategy.failureReason}`,
-        `- Active Service Version After Attempt: ${strategy.activeVersionAfter}`
+        `- Active remediation option: Option ${strategy.option} (${strategy.actionType}, \`${strategy.commandSummary}\`)`,
+        `- Remediation failure reason: ${strategy.failureReason}`,
+        `- Active service version: ${strategy.activeVersionAfter}`
       ].join("\n")
     : strategy.actionType === "FULL_ROLLBACK"
       ? [
-          `- Selected Action: FULL_ROLLBACK (\`${strategy.commandSummary}\`)`,
-          `- Remediation execution: SUCCESS`,
-          `- Rollback Target & Result: target version ${strategy.activeVersionAfter}; ${strategy.runtimeOutcome}`
+          `- Active remediation option: Option A (FULL_ROLLBACK, \`${strategy.commandSummary}\`)`,
+          `- Rollback target version: ${strategy.activeVersionAfter}`,
+          `- Rollback result: ${strategy.runtimeOutcome}`
         ].join("\n")
       : [
-          `- Selected Action: SAFE_MODE_THROTTLE (\`${strategy.commandSummary}\`)`,
-          `- Remediation execution: SUCCESS`,
-          `- Active Version & Throttle State: version ${strategy.activeVersionAfter} retained; ${strategy.throttleState}`
+          `- Active remediation option: Option B (SAFE_MODE_THROTTLE, \`${strategy.commandSummary}\`)`,
+          `- Retained service version: ${strategy.activeVersionAfter}`,
+          `- Throttle state: ${strategy.throttleState}`
         ].join("\n");
 
   const permFixLine = d.config.status === "CHANGED" && d.config.proposedCorrection
@@ -1086,30 +1079,32 @@ function buildIncidentMarkdownReport(d, strategy, verification, incidentStatus) 
   return [
     `# P1 Incident Brief: ${d.svc} (${d.id})`,
     ``,
-    `## (a) Summary & Status`,
+    `## (a) Status & Lifecycle Summary`,
     `- Final incident status: ${incidentStatus}`,
-    `- Remediation execution: ${remOutcome}`,
-    `- Recovery verification: ${verOutcome}`,
-    `- ${preActionSummary}`,
-    `- ${postActionSummary}`,
+    `- Remediation execution status: ${remStatus}`,
+    `- Recovery verification status: ${verStatus}`,
     `- Permanent configuration remediation: ${permFixLine}`,
     ``,
-    `## (b) Remediation & Recovery Verification`,
-    actionSection,
-    `- Recovery verification: ${verOutcome}`,
+    `## (b) Remediation Attempts & Post-Action Verification`,
+    actionDetails,
+    historyLines,
     `- Failed health thresholds: ${failedThresholdsText}`,
-    `- Verification probe: ${v.evidence[0]}`,
+    `- Health check observation: ${v.evidence[0]}`,
     ``,
-    `## (c) Pre-Action Incident Telemetry & Cohort Breakdown`,
-    `- ${preActionSummary} (Reconciled: ${m.reconciled ? "YES" : "NO"})`,
+    `## (c) Pre-Action vs. Post-Action Telemetry`,
+    `### Pre-Action Incident Telemetry`,
+    preActionLines,
+    `- Reconciled: ${m.reconciled ? "YES" : "NO"}`,
     `- Highest error-rate cohort: ${highRateText}`,
     `- Highest failure-volume cohort: ${highVolText}`,
     cohLines,
+    `### Post-Action Verification Telemetry`,
+    postActionLines,
     ``,
     `## (d) Incident Evidence`,
     `- Target file: \`${d.config.file}\` (Commit: \`${d.dep}\`, author: \`${d.author}\`)`,
     `- Cleared concurrent deployment: \`${d.noise}\``,
-    `- Configuration diff: \`${d.config.originalDiff}\``
+    `- Original configuration diff: \`${d.config.originalDiff}\``
   ].join("\n");
 }
 
@@ -1172,7 +1167,8 @@ function buildScenario() {
       config,
       metrics,
       faultInjection,
-      remediationAttempts: 0
+      remediationAttempts: 0,
+      attemptHistory: []
     };
   }
 
@@ -1198,7 +1194,8 @@ function buildScenario() {
     config,
     metrics,
     faultInjection,
-    remediationAttempts: 0
+    remediationAttempts: 0,
+    attemptHistory: []
   };
 }
 
@@ -1313,6 +1310,16 @@ function approve(opt, isRetry = false) {
   const verifyMode = document.getElementById("verifySel").value;
 
   const strategy = buildRemediationStrategy(opt, d, d.remediationAttempts);
+  d.attemptHistory = d.attemptHistory || [];
+  d.attemptHistory.push({
+    attemptNumber: strategy.attemptNumber,
+    option: strategy.option,
+    actionType: strategy.actionType,
+    commandSummary: strategy.commandSummary,
+    executionOutcomeLabel: strategy.executionOutcomeLabel || (strategy.executionSucceeded ? "SUCCESS" : "FAILED"),
+    failureReason: strategy.failureReason || null,
+    runtimeOutcome: strategy.runtimeOutcome
+  });
   const s5 = document.createElement("div");
   s5.className = "step";
   const prefixLabel = isRetry ? "RETRY" : strategy.actionType;
@@ -1330,10 +1337,11 @@ function approve(opt, isRetry = false) {
     const s6 = document.createElement("div");
     s6.className = "step";
     const badgeClass = incidentStatus === "RESOLVED" ? "bdg" : "bdg amb";
-    const failInfo = verification.failedThresholds && verification.failedThresholds.length > 0
-      ? ` | Failed thresholds: ${verification.failedThresholds.join("; ")}`
+    const uniqueFailed = dedupeList(verification.failedThresholds);
+    const failInfo = uniqueFailed.length > 0
+      ? ` | Failed thresholds: ${uniqueFailed.join("; ")}`
       : "";
-    s6.innerHTML = `<span class="${badgeClass}">STAGE 6 \u00b7 ${incidentStatus}</span><div>Verification status: <strong>${incidentStatus}</strong> (error rate ${verification.metrics.errorRateStr}, success ${verification.metrics.successRateStr}, latency ${verification.metrics.latencyStr}, health ${verification.metrics.serviceHealth}${failInfo}). Published <code>${fname}</code>.</div>`;
+    s6.innerHTML = `<span class="${badgeClass}">STAGE 6 \u00b7 ${incidentStatus}</span><div>Verification status: <strong>${verification.recoveryVerificationStatus || (verification.recoveryConfirmed ? "PASSED" : "FAILED")}</strong> | Incident status: <strong>${incidentStatus}</strong> (post-action error rate ${verification.metrics.errorRateStr}, success ${verification.metrics.successRateStr}, latency ${verification.metrics.latencyStr}, health ${verification.metrics.serviceHealth}${failInfo}). Published <code>${fname}</code>.</div>`;
     tr.appendChild(s6);
 
     const kErr = document.getElementById("kErr");
@@ -1344,7 +1352,7 @@ function approve(opt, isRetry = false) {
     document.getElementById("briefCard").style.display = "block";
     document.getElementById("briefTitle").textContent = `Published Dual-Action Brief (${fname}) — Status: ${incidentStatus}`;
 
-    lastMd = buildIncidentMarkdownReport(d, strategy, verification, incidentStatus);
+    lastMd = buildIncidentMarkdownReport(d, strategy, verification, incidentStatus, d.attemptHistory);
     document.getElementById("briefPre").textContent = lastMd;
 
     if (strategy.executionSucceeded === false) {
